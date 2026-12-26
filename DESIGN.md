@@ -316,3 +316,5 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Inicio** separa dos caminos: **Juego** (personajes, partidas, código) y **Dirijo** (mis partidas, crear partida). Con sesión abierta no lleva portada, para que las opciones se vean al entrar.
 - Navegación de cinco lugares: casa, Personajes, Partidas, Wiki, Aprender. El logo también vuelve al inicio.
 - **Partida nueva:** nombre y sistema en la misma pantalla; al crearla se abre con su link para invitar.
+- **Sin sesión** solo se ven la portada, Wiki, Hechizos y Aprender. Cualquier otra ruta muestra Iniciar sesión o Registrarse (`puerta()`) y, al entrar, sigue donde iba.
+- Las acciones se llaman siempre **Iniciar sesión** y **Registrarse**.

@@ -20,13 +20,13 @@ with sync_playwright() as pw:
     dm.click('[data-a=refr]');dm.wait_for_timeout(700);print('bandeja:',dm.locator('.pilas').inner_text().replace('\n',' '))
     dm.click('[data-a=verE]');dm.wait_for_timeout(200);print('hoja dm:',dm.locator('dialog').inner_text().replace('\n',' ')[:120]);dm.keyboard.press('Escape');dm.click('[data-a=copE]');dm.wait_for_timeout(900);cod=dm.evaluate('navigator.clipboard.readText()');print('código',len(cod),cod[:6],dm.locator('.pilas .tag').first.inner_text())
     # segundo dispositivo del jugador
-    k=dev('k ');k.goto(U+'#entrar');k.wait_for_timeout(200);k.fill('[name=email]','uli@x.com');k.fill('[name=clave]','mal-mal-mal');k.click('form.cta .go');k.wait_for_timeout(300);print('mala:',k.inner_text('.mal'));k.fill('[name=clave]','clave-larga-1');k.click('form.cta .go');k.wait_for_timeout(1200);print('otro equipo:',k.locator('.lado').first.locator('.li b').all_inner_texts())
+    k=dev('k ');k.goto(U+'#iniciar-sesion');k.wait_for_timeout(200);k.fill('[name=email]','uli@x.com');k.fill('[name=clave]','mal-mal-mal');k.click('form.cta .go');k.wait_for_timeout(300);print('mala:',k.inner_text('.mal'));k.fill('[name=clave]','clave-larga-1');k.click('form.cta .go');k.wait_for_timeout(1200);print('otro equipo:',k.locator('.lado').first.locator('.li b').all_inner_texts())
     k.evaluate("()=>{const p=RPG.host.get(Object.keys(JSON.parse(localStorage['personajes-'+NUBE.yo.id]))[0]);p.lv=4;RPG.host.set(p)}");k.wait_for_timeout(1800);j.evaluate('NUBE.bajar()');j.wait_for_timeout(500);print('sincroniza nivel',j.evaluate("Object.values(JSON.parse(localStorage['personajes-'+NUBE.yo.id]))[0].lv"))
     # sin conexión
     k.route('**localhost:8124**',lambda r:r.abort());k.evaluate("()=>{const p=RPG.host.get(Object.keys(JSON.parse(localStorage['personajes-'+NUBE.yo.id]))[0]);p.lv=5;RPG.host.set(p)}");k.wait_for_timeout(1700);print('sin red',k.evaluate('NUBE.estado'));k.unroute('**localhost:8124**');k.evaluate('NUBE.subir()');k.wait_for_timeout(500);print('vuelve',k.evaluate('NUBE.estado'))
     errs[:]=[e for e in errs if 'ERR_FAILED' not in e]
     # intruso
-    x=dev('x ');x.goto(U+'#entrar');x.wait_for_timeout(200);crear(x,'Otro','otro@x.com');x.wait_for_timeout(400)
+    x=dev('x ');x.goto(U+'#iniciar-sesion');x.wait_for_timeout(200);crear(x,'Otro','otro@x.com');x.wait_for_timeout(400)
     pid=dm.evaluate("NUBE.partidas[0].id");uli=j.evaluate('NUBE.yo.id');pj=j.evaluate("Object.keys(JSON.parse(localStorage['personajes-'+NUBE.yo.id]))[0]")
     Q=lambda p,s,a=[]:p.evaluate("async([s,a])=>{const r=await __S({uid:NUBE.yo?.id,sql:s,params:a});return r.error?.message||r.data}",[s,a])
     print('--- permisos');print('intruso ve personajes',Q(x,'select id from public.personajes'),'envíos',Q(x,'select pj from public.envios'),'partidas',Q(x,'select id from public.partidas'),'perfiles',len(Q(x,'select id from public.perfiles')),'miembros',Q(x,'select * from public.miembros'))
@@ -36,9 +36,15 @@ with sync_playwright() as pw:
     j.goto(U+'#partida-'+pid);j.wait_for_timeout(600);j.click('[data-a=irme]');j.wait_for_timeout(600);print('se fue',j.evaluate('location.hash'),j.evaluate('NUBE.partidas.length'))
     # salir limpia
     j.goto(U+'#cuenta');j.wait_for_timeout(300);j.click('[data-a=salir]');j.wait_for_timeout(700);print('al salir',j.evaluate("Object.keys(localStorage).filter(k=>/personajes-/.test(k))"),j.locator('.pc').count())
+    # sin sesión: solo consulta
+    s=dev('s ');print('afuera:',s.locator('.navj a').count(),s.locator('.acc a').all_inner_texts(),[x for x in s.locator('.sec .li b').all_inner_texts()])
+    for h in('personajes','nuevo','partidas','nueva-partida','partida-'+pid,'cuenta','crear-pj-x','pj-x','mesa-dnd5-abc-mi-mundo','nuevo-dnd5-abc-mi-mundo.ficha1.ana.lia'):
+        s.goto(U+'?'+h[:9]+'#'+h);s.wait_for_timeout(300);print('  ',h[:20],'|',s.inner_text('h1'),'| form',s.locator('form.cta').count(),'| hoja',s.locator('.crea,.hoja,.pc').count())
+    for h in('wiki','wiki-dnd5-hechizos','aprender','aprender-dnd5'):s.goto(U+'#'+h);s.wait_for_timeout(400);print('  ',h,'|',s.inner_text('h1'),s.locator('form.cta').count())
+    s.goto(U+'?z#nuevo-dnd5-abc-mi-mundo.ficha1.ana.lia');s.wait_for_timeout(300);crear(s,'Ana','ana@x.com');s.wait_for_timeout(700);print('link viejo tras registrarse:',s.evaluate('location.hash')[:9],s.locator('.crea').count(),s.locator('[data-hf=n]').input_value())
     # link de email vencido, e invitación que se recuerda al confirmar
     v=dev('v ');v.goto(U+'?v#error=access_denied&error_code=otp_expired&error_description=x');v.wait_for_timeout(500);print('vencido:',v.inner_text('.falta')[:32],v.evaluate('location.hash'))
-    v.goto(link);v.wait_for_timeout(600);v.goto(U+'?w#entrar');v.wait_for_timeout(400);crear(v,'Vera','vera@x.com');v.wait_for_timeout(500);print('vuelve a la invitación:',v.evaluate('location.hash')[:8],v.locator('[data-a=unirse]').count(),'recordada',repr(v.evaluate("localStorage.getItem('gf-invita')")))
+    v.goto(link);v.wait_for_timeout(600);v.goto(U+'?w#iniciar-sesion');v.wait_for_timeout(400);crear(v,'Vera','vera@x.com');v.wait_for_timeout(500);print('vuelve a la invitación:',v.evaluate('location.hash')[:8],v.locator('[data-a=unirse]').count(),'recordada',repr(v.evaluate("localStorage.getItem('gf-invita')")))
     k.goto(U+'#cuenta');k.wait_for_timeout(300);k.click('[data-a=borrarC]');k.click('[data-a=borrarC2]');k.wait_for_timeout(700);print('cuenta borrada',toast(k),Q(dm,'select pj from public.envios'))
     dm.goto(U+'#aprender');dm.wait_for_timeout(200);print('ancho',dm.evaluate('document.documentElement.scrollWidth'));b.close()
 print('ERRORES',errs)
