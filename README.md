@@ -9,6 +9,8 @@ Hojas de personaje para juegos de rol, con cuenta, partidas, wiki y guías para 
 3. **Dirección del sitio.** En Authentication, URL Configuration, poner la dirección de GitHub Pages en «Site URL» y en «Redirect URLs».
 4. **GitHub Pages.** Settings, Pages, Deploy from a branch, `main`, carpeta `/ (root)`.
 
+La dirección distingue mayúsculas: tiene que coincidir con el nombre del repositorio (`God-forge`).
+
 `js/config.js` tiene la dirección del proyecto y la clave **publicable**, que puede estar a la vista. La clave secreta nunca va en este repositorio.
 
 ## Probar en la compu

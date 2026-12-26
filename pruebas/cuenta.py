@@ -36,6 +36,9 @@ with sync_playwright() as pw:
     j.goto(U+'#partida-'+pid);j.wait_for_timeout(600);j.click('[data-a=irme]');j.wait_for_timeout(600);print('se fue',j.evaluate('location.hash'),j.evaluate('NUBE.partidas.length'))
     # salir limpia
     j.goto(U+'#cuenta');j.wait_for_timeout(300);j.click('[data-a=salir]');j.wait_for_timeout(700);print('al salir',j.evaluate("Object.keys(localStorage).filter(k=>/personajes-/.test(k))"),j.locator('.pc').count())
+    # link de email vencido, e invitación que se recuerda al confirmar
+    v=dev('v ');v.goto(U+'?v#error=access_denied&error_code=otp_expired&error_description=x');v.wait_for_timeout(500);print('vencido:',v.inner_text('.falta')[:32],v.evaluate('location.hash'))
+    v.goto(link);v.wait_for_timeout(600);v.goto(U+'?w#entrar');v.wait_for_timeout(400);crear(v,'Vera','vera@x.com');v.wait_for_timeout(500);print('vuelve a la invitación:',v.evaluate('location.hash')[:8],v.locator('[data-a=unirse]').count(),'recordada',repr(v.evaluate("localStorage.getItem('gf-invita')")))
     k.goto(U+'#cuenta');k.wait_for_timeout(300);k.click('[data-a=borrarC]');k.click('[data-a=borrarC2]');k.wait_for_timeout(700);print('cuenta borrada',toast(k),Q(dm,'select pj from public.envios'))
     dm.goto(U+'#aprender');dm.wait_for_timeout(200);print('ancho',dm.evaluate('document.documentElement.scrollWidth'));b.close()
 print('ERRORES',errs)
