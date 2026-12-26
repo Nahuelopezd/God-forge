@@ -310,3 +310,9 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Libro de hechizos:** escuelas como botones con su icono, que toman el color de la escuela al activarse. Después clase, subclase, nivel, concentración y ritual. Con una subclase elegida, primero van los que da ella, con el nivel en que llegan.
 - **Aprender:** idea, qué hacés vos, ejemplo de mesa, dados y práctica de tres preguntas.
 - Las reglas están escritas para la app a partir de los documentos libres. De otros manuales solo hay nombres, números y resúmenes propios.
+
+## Inicio de la web
+
+- **Inicio** separa dos caminos: **Juego** (personajes, partidas, código) y **Dirijo** (mis partidas, crear partida). Con sesión abierta no lleva portada, para que las opciones se vean al entrar.
+- Navegación de cinco lugares: casa, Personajes, Partidas, Wiki, Aprender. El logo también vuelve al inicio.
+- **Partida nueva:** nombre y sistema en la misma pantalla; al crearla se abre con su link para invitar.
