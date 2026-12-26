@@ -13,7 +13,7 @@ async crear(email,clave,nombre,inv){const{data,error}=await sb.auth.signUp({emai
 async ingresar(email,clave){const{error}=await sb.auth.signInWithPassword({email,password:clave});if(error)throw err(error)},
 async olvide(email){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:casa()});if(error)throw err(error)},
 async nuevaClave(c){const{error}=await sb.auth.updateUser({password:c});if(error)throw err(error);N.clave=false},
-async salir(){await subir();const id=u?.id;if(id&&Object.keys(ls('gf-dirty-'+id,{})).length)throw Error('Hay cambios sin subir. Conectate y probá de nuevo, así no se pierden.');await sb.auth.signOut({scope:'local'});if(id)ap.vaciar(id)},
+async salir(){await subir();const id=u?.id;if(id&&Object.keys(ls('gf-dirty-'+id,{})).length)throw Error('Hay cambios sin subir. Conectate y probá de nuevo, así no se pierden.');if(id&&Object.keys(ls('gf-mundos-dirty-'+id,{})).length)throw Error('Tu mundo tiene cambios sin subir. Abrilo un momento con conexión y después cerrá la sesión.');await sb.auth.signOut({scope:'local'});if(id)ap.vaciar(id)},
 async nombre(n){const{error}=await sb.from('perfiles').upsert({id:u.id,nombre:n.slice(0,60)});if(error)throw err(error);perfil={id:u.id,nombre:n}},
 async borrarCuenta(){const id=u.id;await rpc('borrar_mi_cuenta');await sb.auth.signOut({scope:'local'});ap.vaciar(id)},
 /* cada cambio de un personaje pasa por acá */

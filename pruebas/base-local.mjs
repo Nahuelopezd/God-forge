@@ -3,7 +3,7 @@ const db=new PGlite();await db.exec(`create role anon nologin;create role authen
 create table auth.users(id uuid primary key default gen_random_uuid(),email text unique,pw text,raw jsonb);
 create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.uid',true),'')::uuid$$;
 create function extensions.gen_random_bytes(n int) returns bytea language sql volatile as $$select substr(decode(replace(gen_random_uuid()::text||gen_random_uuid()::text,'-',''),'hex'),1,n)$$;`);
-await db.exec(fs.readFileSync('../supabase/migrations/20261226_inicio.sql','utf8'));console.log('migración ok');
+for(const f of fs.readdirSync('../supabase/migrations').sort())await db.exec(fs.readFileSync('../supabase/migrations/'+f,'utf8'));console.log('migraciones ok');
 let cola=Promise.resolve();
 http.createServer((q,r)=>{r.setHeader('access-control-allow-origin','*');r.setHeader('access-control-allow-headers','*');if(q.method==='OPTIONS')return r.end();let b='';q.on('data',c=>b+=c).on('end',()=>cola=cola.then(async()=>{const d=JSON.parse(b);try{
  if(d.op==='up'){const x=await db.query('insert into auth.users(email,pw,raw) values($1,$2,$3) returning id,email,raw',[d.email,d.pw,d.raw]);return r.end(JSON.stringify({data:x.rows[0]}))}
