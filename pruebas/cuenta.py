@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     s.goto(U+'?z#nuevo-dnd5-abc-mi-mundo.ficha1.ana.lia');s.wait_for_timeout(300);crear(s,'Ana','ana@x.com');s.wait_for_timeout(700);print('link viejo tras registrarse:',s.evaluate('location.hash')[:9],s.locator('.crea').count(),s.locator('[data-hf=n]').input_value())
     # link de email vencido, e invitación que se recuerda al confirmar
     v=dev('v ');v.goto(U+'?v#error=access_denied&error_code=otp_expired&error_description=x');v.wait_for_timeout(500);print('vencido:',v.inner_text('.falta')[:32],v.evaluate('location.hash'))
-    v.goto(link);v.wait_for_timeout(600);v.goto(U+'?w#iniciar-sesion');v.wait_for_timeout(400);crear(v,'Vera','vera@x.com');v.wait_for_timeout(500);print('vuelve a la invitación:',v.evaluate('location.hash')[:8],v.locator('[data-a=unirse]').count(),'recordada',repr(v.evaluate("localStorage.getItem('gf-invita')")))
+    v.goto(link);v.wait_for_timeout(600);v.goto(U+'?w#iniciar-sesion');v.wait_for_timeout(400);crear(v,'Vera','vera@x.com');v.wait_for_timeout(500);print('el email vuelve a:',v.evaluate('__vuelve'));print('vuelve a la invitación:',v.evaluate('location.hash')[:8],v.locator('[data-a=unirse]').count(),'recordada',repr(v.evaluate("localStorage.getItem('gf-invita')")))
     k.goto(U+'#cuenta');k.wait_for_timeout(300);k.click('[data-a=borrarC]');k.click('[data-a=borrarC2]');k.wait_for_timeout(700);print('cuenta borrada',toast(k),Q(dm,'select pj from public.envios'))
     dm.goto(U+'#aprender');dm.wait_for_timeout(200);print('ancho',dm.evaluate('document.documentElement.scrollWidth'));b.close()
 print('ERRORES',errs)

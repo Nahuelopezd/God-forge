@@ -8,9 +8,10 @@ const N=window.NUBE={get yo(){return u},get perfil(){return perfil},get listo(){
 async arrancar(H,f){ap=H;avisar=f;if(!C?.url||!window.supabase){N.ini=true;return avisar()}
  sb=window.supabase.createClient(C.url,C.key);sb.auth.onAuthStateChange((ev,s)=>{const n=s?.user||null,cambio=n?.id!==u?.id;u=n;if(ev==='PASSWORD_RECOVERY')N.clave=true;if(cambio||!N.ini){N.ini=true;N.partidas=null;N.envios={};perfil=null;if(u)setTimeout(()=>entrar(),0);avisar()}});
  const{data}=await sb.auth.getSession();if(!N.ini){u=data.session?.user||null;N.ini=true;if(u)entrar();avisar()}},
-async crear(email,clave,nombre){const{data,error}=await sb.auth.signUp({email,password:clave,options:{data:{nombre}}});if(error)throw err(error);return data.session?'dentro':'mail'},
+/* sin esta dirección, Supabase vuelve a la raíz del dominio, que no existe */
+async crear(email,clave,nombre,inv){const{data,error}=await sb.auth.signUp({email,password:clave,options:{data:{nombre},emailRedirectTo:casa()+(inv?'?i='+encodeURIComponent(inv):'')}});if(error)throw err(error);return data.session?'dentro':'mail'},
 async ingresar(email,clave){const{error}=await sb.auth.signInWithPassword({email,password:clave});if(error)throw err(error)},
-async olvide(email){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw err(error)},
+async olvide(email){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:casa()});if(error)throw err(error)},
 async nuevaClave(c){const{error}=await sb.auth.updateUser({password:c});if(error)throw err(error);N.clave=false},
 async salir(){await subir();const id=u?.id;if(id&&Object.keys(ls('gf-dirty-'+id,{})).length)throw Error('Hay cambios sin subir. Conectate y probá de nuevo, así no se pierden.');await sb.auth.signOut({scope:'local'});if(id)ap.vaciar(id)},
 async nombre(n){const{error}=await sb.from('perfiles').upsert({id:u.id,nombre:n.slice(0,60)});if(error)throw err(error);perfil={id:u.id,nombre:n}},
@@ -29,6 +30,7 @@ async verEnvios(id){const e=await q(sb.from('envios').select('*').eq('partida',i
 async enviar(partida,pj){await subir();if(ls('gf-dirty-'+u.id,{})[pj]!=null)throw Error('No pude guardar el personaje en tu cuenta. Revisá la conexión y probá otra vez.');await rpc('enviar_personaje',{p_partida:partida,p_pj:pj});await N.verEnvios(partida)},
 async marcar(e,estado){await rpc('marcar_envio',{p_partida:e.partida,p_dueno:e.dueno,p_pj:e.pj,p_estado:estado});await N.verEnvios(e.partida)}};
 const TX=[[/invalid login/i,'El email o la contraseña no coinciden.'],[/already registered|already been registered/i,'Ese email ya tiene cuenta. Probá entrar.'],[/not confirmed/i,'Falta confirmar tu email. Buscá el mensaje en tu casilla.'],[/at least|weak|password should/i,'La contraseña es muy corta o muy fácil. Usá 8 caracteres o más.'],[/not authorized|sending confirmation|sending recovery/i,'La app todavía no puede mandar emails. Avisale a tu DM.'],[/rate limit|too many/i,'Hubo muchos intentos. Esperá unos minutos.'],[/validate email|invalid.*email|email.*invalid/i,'Revisá el email.'],[/no existe el personaje/,'Ese personaje no está en tu cuenta.'],[/no existe/,'Ese código no es de ninguna partida. Pedile a tu DM que lo revise.'],[/otro sistema/,'Ese personaje es de otro sistema.'],[/no estás/,'Ya no estás en esa partida.'],[/demasiadas/,'Llegaste al máximo de partidas.'],[/máximo de personajes/,'Llegaste al máximo de personajes.'],[/fetch|network|load failed/i,'No hay conexión. Probá otra vez en un rato.']];
+const casa=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
 const err=e=>Error(TX.find(x=>x[0].test(e?.message||''))?.[1]||'No salió. Probá otra vez en un rato.');
 const q=async p=>{const{data,error}=await p;if(error)throw err(error);return data},rpc=(f,a)=>q(sb.rpc(f,a));
 async function entrar(){const id=u.id;try{let p=(await q(sb.from('perfiles').select('*').eq('id',id)))[0];if(!p){p={id,nombre:String(u.user_metadata?.nombre||'').slice(0,60)};await q(sb.from('perfiles').insert(p))}if(u?.id===id)perfil=p}catch{}await bajar();avisar()}
