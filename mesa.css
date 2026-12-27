@@ -219,3 +219,4 @@ dialog:has(#esd){width:min(880px,100%)}#esd{display:grid;gap:18px}.esv{position:
 @media(min-width:1200px) and (max-width:1399px){.taro{gap:12px}.taro .car b{font-size:23px}[data-astryx-theme=neutral] .taro .car b{font-size:17px}}
 @media(max-height:860px){#side{padding-top:14px;padding-bottom:10px}#side a{min-height:32px}#side .logo{padding-bottom:10px}#side hr{margin:6px 0}}
 @media(min-width:1290px){.hero>i{background-size:1440px 480px!important;background-position:50% 12%!important}}
+.car.n-fac{--tc:#c3a9d6}

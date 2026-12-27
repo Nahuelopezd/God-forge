@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css?v=20261227h">
-<link rel="stylesheet" href="hoja.css?v=20261227h">
+<link rel="stylesheet" href="mesa.css?v=20261227i">
+<link rel="stylesheet" href="hoja.css?v=20261227i">
 <style>.pilaE{margin:14px 0;padding:4px 16px;border:1px solid var(--cta-l,#f59b2d);border-radius:var(--radius-container)}.pilaE .li{cursor:default;flex-wrap:wrap;gap:10px}.pilaE .li>span{flex:1 1 180px}</style>
-<link rel="stylesheet" href="pixel.css?v=20261227h">
+<link rel="stylesheet" href="pixel.css?v=20261227i">
 </head>
 <body>
 <nav id="side" aria-label="Módulos"></nav>
@@ -23,19 +23,19 @@
 <nav id="tabs" aria-label="Principal"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/iconos.js?v=20261227h"></script>
-<script src="js/sistemas.js?v=20261227h"></script>
-<script src="js/avatar.js?v=20261227h"></script>
-<script src="js/hoja.js?v=20261227h"></script>
-<script src="js/aprende.js?v=20261227h"></script>
-<script src="js/emblemas.js?v=20261227h"></script>
-<script src="js/estandarte.js?v=20261227h"></script>
-<script src="js/lugares.js?v=20261227h"></script>
-<script src="js/eventos.js?v=20261227h"></script>
+<script src="js/iconos.js?v=20261227i"></script>
+<script src="js/sistemas.js?v=20261227i"></script>
+<script src="js/avatar.js?v=20261227i"></script>
+<script src="js/hoja.js?v=20261227i"></script>
+<script src="js/aprende.js?v=20261227i"></script>
+<script src="js/emblemas.js?v=20261227i"></script>
+<script src="js/estandarte.js?v=20261227i"></script>
+<script src="js/lugares.js?v=20261227i"></script>
+<script src="js/eventos.js?v=20261227i"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/mundos.js?v=20261227h"></script>
-<script src="js/avisos.js?v=20261227h"></script>
+<script src="js/mundos.js?v=20261227i"></script>
+<script src="js/avisos.js?v=20261227i"></script>
 <script>
 /* sin envolver: js/lugares.js y js/eventos.js usan estos mismos nombres */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -154,7 +154,7 @@ function nav(){const a=(h,i,t,c='')=>`<a href="#${h}" class="${cur===h?'on':''} 
  if($('#side')._h!==s)$('#side').innerHTML=$('#side')._h=s}
 
 /* ---------- piezas ---------- */
-const ico=e=>e.type==='evento'&&icoE(e)||(e.type==='lugar'&&conBan(e)?`<span class="ico pav">${EST.mimg(estE(e))}</span>`:esCara(e)?`<span class="ico pav h-${e.type}">${RPG.avImg(avE(e),40)}</span>`:`<span class="ico h-${e.type}">${e.type==='sesion'&&e.f?.num!=null&&e.f.num!==''?`<b>${esc(e.f.num)}</b>`:`<i class="chi e-${e.type}"></i>`}</span>`);
+const ico=e=>e.type==='evento'&&icoE(e)||(conEst(e)?`<span class="ico pav">${EST.mimg(estE(e))}</span>`:esCara(e)?`<span class="ico pav h-${e.type}">${RPG.avImg(avE(e),40)}</span>`:`<span class="ico h-${e.type}">${e.type==='sesion'&&e.f?.num!=null&&e.f.num!==''?`<b>${esc(e.f.num)}</b>`:`<i class="chi e-${e.type}"></i>`}</span>`);
 const card=(e,sj)=>`<a class="card h-${e.type}" href="#${e.id}"><div class="hd">${ico(e)}<h3>${esc(e.name)}</h3>${tag(e.status)}</div><p>${esc(e.type==='sesion'?plain(e.f?.resumen||e.body).slice(0,150):sub(e,sj))}</p></a>`;
 const li=(e,a='open')=>`<a class="li" href="#${e.id}" data-a="${a}" data-id="${e.id}">${ico(e)}<span><b>${esc(e.name)}</b><small>${esc(sub(e))}</small></span>${tag(e.status)}</a>`;
 const chip=(e,x='')=>`<a class="chip tok h-${e.type}" href="#${e.id}" data-a="open" data-id="${e.id}">${ic(e.type)}${esc(e.name)}</a>${x}`;
@@ -187,7 +187,7 @@ function vMod(t){if(t==='jugador')return vJug();if(t==='lugar')return vLug();con
  if(t==='evento'&&!all(t).length&&!S.mq)return vacioE();
  if(!l.length)return `<div class="empty"><p>${all(t).length?'Nada coincide con ese filtro.':'Este módulo está vacío.'}</p><button class="b" data-a="create" data-t="${t}" data-n="${esc(S.mq)}">${nueva(t)}</button></div>`;
  if(t==='sesion'){const g={};l.forEach(e=>(g[e.f?.camp||'Sin temporada']??=[]).push(e));const pr=c=>g[c].every(e=>e.status==='Jugada')?2:/one-shot/i.test(c)?1:0,o=Object.keys(g).sort((a,b)=>pr(a)-pr(b)||a.localeCompare(b,'es'));return o.map(c=>`<section class="sec" style="margin-top:22px"><h2>${esc(c)}</h2><div class="grid">${g[c].map(card).join('')}</div></section>`).join('')}
- if(t==='evento')return gruposE(l);if(t==='pj')return porJug(l);return `<div class="grid">${l.map(card).join('')}</div>`})}</div>`}
+ if(t==='faccion')return `<div class="lcs">${l.map(carF).join('')}</div>`;if(t==='evento')return gruposE(l);if(t==='pj')return porJug(l);return `<div class="grid">${l.map(card).join('')}</div>`})}</div>`}
 
 /* ---------- ficha ---------- */
 /* ---------- jugadores: quiénes son, en qué estado están y qué personajes juegan ----------
@@ -221,14 +221,14 @@ function ficha(id,peek){const e=ent(id);if(!e)return '<p>Esta ficha se borró.</
  const G=S.G.get(id)?.items||[];
  const head=`<div class="row" style="margin:12px 0 0"><button class="tag ${COL[e.status]||''}" data-a="status" data-id="${id}" aria-label="Cambiar estado: ${esc(e.status)}">${esc(e.status||'Sin estado')}</button>${(e.tags||[]).map(t=>`<button class="tag et" data-a="tag" data-n="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
  const acts=peek?`<div class="row" style="margin-top:18px"><a class="b" href="#${id}" data-a="goto" data-id="${id}">Abrir ficha</a><button class="b q" data-a="edit" data-id="${id}">Editar</button>${S.L?.sid&&(e.type==='pj'||e.type==='npc')?`<button class="b q" data-a="fight" data-id="${id}">Al combate</button>`:''}</div>`
- :`<div class="row" style="margin-top:18px">${e.type==='sesion'&&S.L?.sid!==id?`<button class="b go" data-a="play" data-id="${id}">${ic('vivo')}${e.status==='Jugada'?'Volver a jugar':'Jugar'}</button>`:''}<button class="b" data-a="edit" data-id="${id}">Editar</button><button class="b q" data-a="dup" data-id="${id}">Duplicar</button>${S.L?.sid&&(e.type==='pj'||e.type==='npc')?`<button class="b q" data-a="fight" data-id="${id}">Al combate</button>`:''}<button class="b q neg" data-a="del" data-id="${id}">Borrar</button></div>`;
+ :`<div class="row" style="margin-top:18px">${e.type==='sesion'&&S.L?.sid!==id?`<button class="b go" data-a="play" data-id="${id}">${ic('vivo')}${e.status==='Jugada'?'Volver a jugar':'Jugar'}</button>`:''}<button class="b" data-a="edit" data-id="${id}">Editar</button>${conEst(e)?`<button class="b" data-a="estan" data-id="${id}">Estandarte</button>`:''}<button class="b q" data-a="dup" data-id="${id}">Duplicar</button>${S.L?.sid&&(e.type==='pj'||e.type==='npc')?`<button class="b q" data-a="fight" data-id="${id}">Al combate</button>`:''}<button class="b q neg" data-a="del" data-id="${id}">Borrar</button></div>`;
  const L=[f.resumen?`<section><h2 style="margin-bottom:10px">Qué pasó</h2>${md(f.resumen)}</section>`:'',
  e.body?`<section>${e.type==='sesion'?`<h2 style="margin-bottom:10px">${d.body}</h2>`:''}${md(e.body)}</section>`:'',
  e.scenes?.length?`<section><h2 style="margin-bottom:10px">Escenas</h2>${e.scenes.map((s,i)=>`<div class="sc"><div style="padding:16px 18px 2px"><h3>${i+1}. ${esc(s.t)}</h3></div>${md(s.x)}</div>`).join('')}</section>`:'',
  e.secret?`<details class="sec1" ${peek?'open':''}><summary class="lab">Solo DM</summary>${md(e.secret)}</details>`:'',
  G.length?`<section><h2>Registro de la partida</h2><div style="margin-top:8px">${G.map(logRow).join('')}</div></section>`:''].join('');
  const dl=(e.type==='pj'&&!peek?`<section class="hg quienj"><span><span class="lab">Jugador</span><b>${jugs(e).length?jugs(e).map(j=>`<a href="#${j.id}" data-a="open" data-id="${j.id}">${esc(j.name)}</a>`).join(', '):'Sin asociar'}</b></span><button class="b" data-a="asoc" data-id="${id}">${jugs(e).length?'Cambiar':'Asociar jugador'}</button></section>`:'')+(e.type==='pj'?fichaPJ(e,peek):e.type==='jugador'&&!peek?fichaJ(e):'')+(rows?`<dl class="dl">${rows}</dl>`:''),en=`<section><div class="row sp"><h2>Enlaces</h2>${peek?'':`<button class="b q" data-a="link" data-id="${id}">${ic('mas')}Enlazar</button>`}</div>${g.length?g.map(([k,l])=>`<p class="lab" style="margin:14px 0 8px">${T[k].many}</p><div class="chips">${l.map(x=>chip(x)).join('')}</div>`).join(''):'<p class="soft">Todavía no se conecta con nada.</p>'}</section>`;
- return `${peek?'':`<div class="top"><button class="x" data-a="back" aria-label="Volver">${ic('atras')}</button><a class="tag h-${e.type}" href="#modulo-${e.type}" style="text-decoration:none;background:var(--hb);color:var(--ht)">${d.many}</a></div>`}${esCara(e)?`<div class="fav"><button class="avb" data-a="avatar" data-id="${id}" aria-label="Cambiar el avatar de ${esc(e.name)}"><span class="cara">${RPG.avImg(avE(e),80)}${RPG.clIco(clE(e),32)}</span></button><div>`:''}<h1 ${peek?'style="font-size:28px"':''}>${esc(e.name)}</h1>${head}${esCara(e)?'</div></div>':''}${acts}<div class="fi ${peek||!L?'':'two'}">${peek?dl+L+en:`${L?`<div>${L}</div>`:''}<div>${dl}${en}</div>`}</div>`}
+ return `${peek?'':`<div class="top"><button class="x" data-a="back" aria-label="Volver">${ic('atras')}</button><a class="tag h-${e.type}" href="#modulo-${e.type}" style="text-decoration:none;background:var(--hb);color:var(--ht)">${d.many}</a></div>`}${esCara(e)?`<div class="fav"><button class="avb" data-a="avatar" data-id="${id}" aria-label="Cambiar el avatar de ${esc(e.name)}"><span class="cara">${RPG.avImg(avE(e),80)}${RPG.clIco(clE(e),32)}</span></button><div>`:conEst(e)?`<div class="fav fest">${peek?EST.img(estE(e),1):`<button class="avb" data-a="estan" data-id="${id}" aria-label="Diseñar el estandarte de ${esc(e.name)}">${EST.img(estE(e),2)}</button>`}<div>`:''}<h1 ${peek?'style="font-size:28px"':''}>${esc(e.name)}</h1>${head}${esCara(e)||conEst(e)?'</div></div>':''}${acts}<div class="fi ${peek||!L?'':'two'}">${peek?dl+L+en:`${L?`<div>${L}</div>`:''}<div>${dl}${en}</div>`}</div>`}
 const logRow=i=>`<div class="lg"><span class="mono">${hora(i.t)}</span><div>${i.k&&i.k!=='Nota'?`<span class="tag ${{'Decisión':'s','Pista':'f','Botín':'w'}[i.k]||''}">${esc(i.k)}</span>`:''}${inline(i.x)}</div>${''}</div>`;
 
 /* ---------- editor ---------- */
@@ -264,7 +264,7 @@ function vEdit(id){let e=S.draft?.id===id?S.draft:null;
  return `<div class="top"><button class="x" data-a="cancel" aria-label="Cancelar">${ic('atras')}</button><p class="lab">${isNew?nueva(e.type):'Editar '+d.one.toLowerCase()}</p></div>
  <form id="ed" style="display:grid;gap:22px;max-width:860px" autocomplete="off">
  <div class="fg"><label class="fd" style="grid-column:1/-1"><span class="lab">Nombre</span><input id="e-name" data-d="name" value="${esc(e.name)}" required style="font-size:20px;font-weight:600"></label>
- <label class="fd"><span class="lab">Estado</span><select id="e-status" data-d="status">${d.st.map(s=>`<option ${s===e.status?'selected':''}>${s}</option>`).join('')}</select></label>${d.f.map(x=>inp(...x)).join('')}${e.type==='lugar'?`<div class="fd" style="grid-column:1/-1">${reg('vis',visV)}</div>`:''}</div>
+ <label class="fd"><span class="lab">Estado</span><select id="e-status" data-d="status">${d.st.map(s=>`<option ${s===e.status?'selected':''}>${s}</option>`).join('')}</select></label>${d.f.map(x=>inp(...x)).join('')}${e.type==='lugar'||e.type==='faccion'?`<div class="fd" style="grid-column:1/-1">${reg('vis',visV)}</div>`:''}</div>
  ${(l=>(e.type==='evento'?l.reverse():l).join(''))([d.f.filter(x=>x[2]==='area').map(([k,l])=>area('f.'+k,l+soloDM(k),e.f[k]||'')).join(''),area('body',d.body,e.body,'Escribí [[ o @ para enlazar otra ficha')])}
  ${e.type==='sesion'?`<div class="fd"><span class="lab">Escenas</span>${reg('scenes',()=>(S.draft?.scenes||[]).map((s,i,a)=>`<div class="esc"><div class="row" style="flex-wrap:nowrap;gap:2px"><input id="sc-${i}" data-d="scenes.${i}.t" value="${esc(s.t)}" placeholder="Nombre de la escena" aria-label="Nombre de la escena ${i+1}"><button type="button" class="x" data-a="scup" data-i="${i}" ${i?'':'disabled'} aria-label="Subir">${ic('sube')}</button><button type="button" class="x" data-a="scdel" data-i="${i}" aria-label="Quitar escena">${ic('cerrar')}</button></div><textarea id="sx-${i}" data-d="scenes.${i}.x" data-sug placeholder="Qué pasa. Empezá una línea con > para el texto que leés en voz alta" aria-label="Detalle de la escena ${i+1}">${esc(s.x)}</textarea><div class="sug" hidden></div></div>`).join('')+`<button type="button" class="b" data-a="scadd">${ic('mas')}Escena</button>`)}</div>`:''}
  ${area('secret','Solo DM',e.secret,'Lo que los jugadores no saben')}
