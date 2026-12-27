@@ -272,6 +272,7 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 
 
 - **Ingresar personaje:** está donde falta una hoja: la ficha, el armado, invitar, la Mesa y Nuevo personaje. Lista lo que enviaron desde su cuenta y debajo acepta un código. Desde una ficha, la hoja va a esa ficha.
+- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. En Personajes, el botón debajo de cada tarjeta dice quién lo juega y lo cambia.
 - **Ícono en el iPhone:** todo lo fijo arriba o abajo suma `env(safe-area-inset-*)`.
 
 ## Habilidades por origen

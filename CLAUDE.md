@@ -32,7 +32,7 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 
 ## Antes de dar algo por terminado
 
-Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
+Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py`, `pruebas/jugadores.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
 
 ## Pendiente
 
