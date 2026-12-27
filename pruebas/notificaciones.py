@@ -38,5 +38,10 @@ with sync_playwright() as pw:
     # otra cuenta en el mismo teléfono, y al salir se da de baja
     print('antes de salir',Q(j,'select count(*)::int n from public.dispositivos'));j.click('[data-a=salir]');j.wait_for_timeout(900);print('al salir:',R("select count(*)::int n from public.dispositivos where endpoint like 'https://fcm%'"),j.evaluate("localStorage['gf-noti']"))
     # iPhone sin agregar al inicio
-    i=dev('i ',user_agent=IPHONE);i.add_init_script("delete window.PushManager");alta(i,'Nehu','in@x.com');i.locator('.camp').first.click();i.wait_for_timeout(300);print('iphone:',i.inner_text('.noti').replace('\n',' / '));i.screenshot(path='/tmp/n3.png');i.click('#avi .x');i.goto(B+'#cuenta');i.wait_for_timeout(400);i.screenshot(path='/tmp/n4.png');w=i.evaluate('document.documentElement.scrollWidth');w>390 and print('ANCHO',w);b.close()
+    i=dev('i ',user_agent=IPHONE);i.add_init_script("delete window.PushManager");alta(i,'Nehu','in@x.com');i.locator('.camp').first.click();i.wait_for_timeout(300);print('iphone:',i.inner_text('.noti').replace('\n',' / '));i.screenshot(path='/tmp/n3.png');i.click('#avi .x');i.goto(B+'#cuenta');i.wait_for_timeout(400);i.screenshot(path='/tmp/n4.png');w=i.evaluate('document.documentElement.scrollWidth');w>390 and print('ANCHO',w);
+    # instrucciones, sin sesión
+    AND='Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36'
+    for n,ua,t in(('iphone',IPHONE,'gothic'),('android',AND,'neutral')):
+        g=dev('g ',user_agent=ua);g.goto(B+'#notificaciones');g.wait_for_timeout(500);g.evaluate("t=>document.documentElement.dataset.astryxTheme=t",t);g.wait_for_timeout(200);print('guía',n,'|',g.inner_text('.seg .on'),'|',g.locator('.guia h2').all_inner_texts());w=g.evaluate('document.documentElement.scrollWidth');w>390 and print('ANCHO',w);g.screenshot(path=f'/tmp/g_{n}.png',full_page=True);g.locator('.seg a').nth(1 if n=='iphone' else 0).click();g.wait_for_timeout(300);print(' cambia a',g.inner_text('.seg .on'));g.evaluate('navigator.share=undefined');g.click('[data-avi=guiaC]');g.wait_for_timeout(200);print(' comparte:',g.locator('#toast').inner_text())
+    b.close()
 print('ERRORES',errs)
