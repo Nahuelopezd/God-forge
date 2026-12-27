@@ -12,6 +12,7 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - `js/avisos.js`: la campana, su panel, las fechas y los mensajes a la mesa (`window.AVISOS`). Lo usan las dos páginas. Los avisos los escribe la base con triggers; los recordatorios se crean al consultar `mis_avisos()`. También el pedido de corrección: vive en `envios.pedido` y se cierra cuando el jugador manda el personaje de nuevo. Los errores los encuentra `RPG.repaso(p)`.
 - `sw.js` y `manifest.webmanifest`: notificaciones al teléfono y web en la pantalla de inicio. `sw.js` no guarda páginas y usa los textos de `js/avisos.js` (`GF_TX`).
 - `supabase/functions/empujar/`: cifra y manda las notificaciones. La llama la base al crear un aviso (`privado.empujar`) y cada 5 minutos (`privado.ronda`). Las claves viven en `privado.empuje`: no se copian a ningún lado.
+- `js/iconos.js`: íconos de pixelarticons. Se genera con `npm install && npm run iconos` (`herramientas/iconos.mjs`); `npm` no hace falta para nada más. `img/btn-*.png`: marcos de los botones, de `herramientas/botones.py`.
 - `lib/`: lectores de PDF (pdf.js) y de imágenes (Tesseract), sin tocar. Se bajan recién al usarlos.
 - `data/importar.json`: nombres en inglés y posición de los casilleros de las planillas 2014 y 2024. Se genera con `herramientas/importar.py`.
 - `js/aprende.js`: textos para aprender a dirigir y one-shots.
@@ -32,6 +33,8 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 
 ## Antes de dar algo por terminado
 
+Si cambió un archivo de `js/` o un `.css`, subir el número de `?v=` en `index.html` y `dirigir.html`: así nadie queda con archivos viejos.
+
 Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py`, `pruebas/jugadores.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
 
 ## Pendiente
@@ -39,3 +42,7 @@ Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/
 - El gestor viejo sigue como artefacto de Claude, solo como respaldo: ya no se actualiza.
 - Importar: solo D&D. La letra manuscrita se lee en parte.
 - Entrar con Google, y emails propios para recuperar la contraseña.
+
+## Puntos de recuperación
+
+- Rama `respaldo-antes-pixel`: la web completa antes de los botones e íconos pixel art (27/12/2026).

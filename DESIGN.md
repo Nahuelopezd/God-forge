@@ -21,7 +21,7 @@ La app es una sola página HTML sin React. Usa los tokens de Astryx tal cual y c
 | `--color-background-body` | `#101314` | Fondo |
 | `--color-background-card` | `#191d20` | Tarjetas |
 | `--color-background-popover` | `#24292d` | Hojas y diálogos |
-| `--color-background-gray` | `#3e454b` | Botón secundario |
+| `--color-background-gray` | `#3e454b` | Etiquetas y piezas grises |
 | `--color-text-primary` | `#e8f1f6` | Texto |
 | `--color-text-secondary` | `#96a0ab` | Texto de apoyo |
 | `--color-accent` / `--color-on-accent` | `#e8f1f6` / `#101314` | Acción principal, selección, turno activo |
@@ -247,7 +247,9 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 
 ## Botones y avisos
 
-- **Botón principal** (`.b.go`): naranja de la forja `#f59a2e` con texto `#1f1002`, en los dos temas. Uno por pantalla o por bloque. El blanco del acento queda para lo que está elegido, así acción y selección no se confunden.
+- **Botones pixel art:** marco de 9 partes con contorno de esquina escalonada, filete dorado y adorno en las esquinas (`img/btn-*.png`, de `herramientas/botones.py`). 1 punto del dibujo mide 2 px. Los chicos (`.b.ch`, características, dados, En vivo) usan el marco sin adorno.
+- **Principal** (`.b.go`): rojo `#8a2a33` con texto blanco, en los dos temas. Uno por pantalla o por bloque. **Secundario** (`.b`): gris oscuro `#343a42`. **Terciario** (`.b.q`): solo texto. **Borrar** (`.b.del`): fondo negro con filete rojo, para que no se confunda con el principal.
+- **Íconos:** pixelarticons (MIT), en `js/iconos.js`. Van a 24 px, o a 20 px en chips, para que los puntos caigan justos. Se agrega uno en `herramientas/iconos.mjs` y se corre `npm run iconos`. El dado es propio.
 - **Texto naranja** (`--cta-l`): `#f59a2e` sobre oscuro, `#a34d00` sobre claro. Marca la característica que usan los hechizos.
 - **Característica mejorada por el trasfondo** (`.sube`): contorno naranja de 2 px, y el +1 o +2 en naranja.
 - **Cambios en bloque** (aplicar o reiniciar puntos, quitar una clase): aviso con «Deshacer».
@@ -272,7 +274,7 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 
 
 - **Ingresar personaje:** está donde falta una hoja: la ficha, el armado, invitar, la Mesa y Nuevo personaje. Lista lo que enviaron desde su cuenta y debajo acepta un código. Desde una ficha, la hoja va a esa ficha.
-- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. En Personajes, el botón debajo de cada tarjeta dice quién lo juega y lo cambia.
+- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. Personajes agrupa por jugador: el nombre del jugador es el título, primero los activos, y al final «Sin jugador». El botón debajo de cada tarjeta lo asocia o lo cambia.
 - **Ícono en el iPhone:** todo lo fijo arriba o abajo suma `env(safe-area-inset-*)`.
 
 ## Habilidades por origen

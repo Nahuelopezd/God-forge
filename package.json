@@ -1,0 +1,7 @@
+{
+  "name": "god-forge",
+  "private": true,
+  "description": "La web no necesita compilarse. Esto es solo para regenerar js/iconos.js: npm install y después npm run iconos.",
+  "scripts": { "iconos": "node herramientas/iconos.mjs" },
+  "devDependencies": { "pixelarticons": "2.4.2" }
+}

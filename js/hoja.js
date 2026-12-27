@@ -7,8 +7,8 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const sg=n=>(n<0?'−':'+')+Math.abs(n);
 const dado=n=>1+Math.floor(Math.random()*n);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-const PA={mas:'M12 4v16M4 12h16',menos:'M4 12h16',cerrar:'M6 6l12 12M18 6L6 18',atras:'M14 5l-7 7 7 7',ok:'M5 12l5 5 9-10',dado:'M12 2.500l8.500 5v9l-8.500 5-8.500-5v-9zM3.500 7.500l8.500 5 8.500-5M12 12.500v9',enviar:'M4 12l16-8-6 16-3-7z',copiar:'M8 8h12v12H8zM4 16V4h12'};
-const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${PA[k]}"/></svg>`;
+/* si iconos.js todavía no llegó (página vieja en memoria), queda el lugar vacío y no se corta nada */
+const ic=k=>self.icono?icono(k):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"></svg>';
 R.u={esc,norm,sg,dado,ic};
 R.md=s=>{const il=x=>esc(x).replace(/\*\*\*(.+?)\*\*\*/g,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/_([^_\n]+)_/g,'<i>$1</i>');
  const o=[];let b=[],k='';const fl=()=>{if(b.length)o.push(k==='ul'||k==='ol'?`<${k}>${b.map(x=>`<li>${il(x)}</li>`).join('')}</${k}>`:k==='q'?`<blockquote>${b.map(il).join('<br>')}</blockquote>`:k==='tb'?tabla(b,il):`<p>${b.map(il).join('<br>')}</p>`);b=[]};

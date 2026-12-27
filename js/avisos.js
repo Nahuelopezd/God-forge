@@ -16,7 +16,7 @@ if(self.document){
 const{esc,ic}=RPG.u,$=s=>document.querySelector(s);
 let sb=null,yo=null,H={},L=[],C=[],listo=false,vistos=null,rel=null,yendo=null;
 const dlg=document.createElement('dialog');dlg.id='avi';dlg.setAttribute('aria-label','Avisos');document.body.append(dlg);
-const BEL='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/></svg>';
+const BEL=ic('campana');
 const q=async p=>{const{data,error}=await p;if(error)throw Error(/sin sesi|solo quien|row-level/.test(error.message)?'Ya no dirigís esa partida.':/demasiados/.test(error.message)?'Mandaste muchos avisos seguidos. Esperá un rato.':/demasiadas/.test(error.message)?'Ya hay 30 fechas puestas en esta partida.':'No salió. Revisá la conexión y probá otra vez.');return data};
 const{dias,hora,dia,cuando,May,hace,dice,va}=GF_TX;
 const sinLeer=()=>L.filter(a=>!a.leido).length,insig=n=>n?`<span class="cnt" aria-hidden="true">${n>9?'9+':n}</span>`:'',rot=n=>n?`Avisos, ${n} sin leer`:'Avisos';
@@ -43,7 +43,7 @@ const NOT={si:()=>['Este dispositivo te avisa','<p>Te llega una notificación au
  no:()=>['Este navegador no recibe notificaciones','<p>Probá con Chrome, Edge o Firefox. Los avisos quedan igual en esta campana.</p>','']};
 const tarNoti=()=>{const e=notis(),[t,x,b]=NOT[e]();return `<details class="hg noti" ${e==='pide'||e==='ios'&&!LS('gf-noti-vi')?'open':''}><summary><b>${t}</b></summary>${x}<p class="mal" role="alert"></p>${b?`<div class="row">${b}</div>`:''}${e==='si'?'':'<p><a class="lk" href="./#notificaciones" data-avi="ir">Ver las instrucciones paso a paso</a></p>'}</details>`};
 /* ---------- instrucciones: página pública, para pasarle el link a la mesa ---------- */
-const COMP='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/></svg>',MASI='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>',
+const COMP=ic('compartir'),MASI=ic('masi'),
 GUIA={iphone:{n:'iPhone',req:'Necesitás iOS 16.4 o posterior. En iPhone solo funciona con God Forge en la pantalla de inicio.',p:[
   ['','Abrí God Forge en Safari o Chrome','Si llegaste desde WhatsApp o Instagram, elegí primero la opción de abrirlo en el navegador.'],
   [COMP,'Tocá Compartir','Es el cuadrado con una flecha hacia arriba. Si no lo ves en Safari, tocá antes los tres puntos.'],

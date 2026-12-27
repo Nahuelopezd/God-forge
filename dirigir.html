@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css">
-<link rel="stylesheet" href="hoja.css">
+<link rel="stylesheet" href="mesa.css?v=20261227a">
+<link rel="stylesheet" href="hoja.css?v=20261227a">
 <style>.pilaE{margin:14px 0;padding:4px 16px;border:1px solid var(--cta-l,#f59b2d);border-radius:var(--radius-container)}.pilaE .li{cursor:default;flex-wrap:wrap;gap:10px}.pilaE .li>span{flex:1 1 180px}</style>
 </head>
 <body>
@@ -22,14 +22,15 @@
 <nav id="tabs" aria-label="Principal"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/sistemas.js"></script>
-<script src="js/avatar.js"></script>
-<script src="js/hoja.js"></script>
-<script src="js/aprende.js"></script>
+<script src="js/iconos.js?v=20261227a"></script>
+<script src="js/sistemas.js?v=20261227a"></script>
+<script src="js/avatar.js?v=20261227a"></script>
+<script src="js/hoja.js?v=20261227a"></script>
+<script src="js/aprende.js?v=20261227a"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/mundos.js"></script>
-<script src="js/avisos.js"></script>
+<script src="js/mundos.js?v=20261227a"></script>
+<script src="js/avisos.js?v=20261227a"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -41,9 +42,7 @@ const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>(b%36).toS
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const hora=t=>new Date(t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
 const fecha=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})};
-const P={mesa:'M4 5h16v14H4zM4 12h16M12 5v14',vivo:'M7 4l12 8-12 8z',buscar:'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5',indice:'M4 6h16M4 12h16M4 18h16',mas:'M12 4v16M4 12h16',atras:'M14 5l-7 7 7 7',cerrar:'M6 6l12 12M18 6L6 18',ok:'M5 12l5 5 9-10',sube:'M5 15l7-7 7 7',baja:'M5 9l7 7 7-7',pts:'M5 12h.1M12 12h.1M19 12h.1',
-sesion:'M5 5h14v15H5zM5 10h14M9 3v3M15 3v3',jugador:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 3-6 8-6s8 2 8 6',pj:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',npc:'M5 4h14v8c0 5-3 8-7 8s-7-3-7-8zM9 9.5h.5M14.5 9.5h.5M9 15h6',faccion:'M6 21V4h12l-3 4.500 3 4.500H6',lugar:'M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',hook:'M15 3v11a5 5 0 1 1-10 0v-2M12 3h6',mision:'M6 3h12v18l-6-4-6 4z',objeto:'M12 21L4 9l4-5h8l4 5zM4 9h16',lore:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',partidas:'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4',grupo:'M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 20c0-4 2-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M17 14c3 .5 4 3 4 6',enviar:'M4 12l16-8-6 16-3-7z',copiar:'M8 8h12v12H8zM4 16V4h12',menos:'M4 12h16',libro:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',dado:'M12 2.500l8.500 5v9l-8.500 5-8.500-5v-9zM3.500 7.500l8.500 5 8.500-5M12 12.500v9'};
-const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.pts}"/></svg>`;
+const ic=RPG.u.ic;
 
 /* ---------- módulos: cambiá campos o estados acá ---------- */
 const T={
@@ -180,7 +179,7 @@ function vMod(t){if(t==='jugador')return vJug();const d=T[t];S.mq='';return `<di
  l.sort(t==='sesion'?sesOrd:(a,b)=>a.name.localeCompare(b.name,'es'));
  if(!l.length)return `<div class="empty"><p>${all(t).length?'Nada coincide con ese filtro.':'Este módulo está vacío.'}</p><button class="b" data-a="create" data-t="${t}" data-n="${esc(S.mq)}">${nueva(t)}</button></div>`;
  if(t==='sesion'){const g={};l.forEach(e=>(g[e.f?.camp||'Sin temporada']??=[]).push(e));const pr=c=>g[c].every(e=>e.status==='Jugada')?2:/one-shot/i.test(c)?1:0,o=Object.keys(g).sort((a,b)=>pr(a)-pr(b)||a.localeCompare(b,'es'));return o.map(c=>`<section class="sec" style="margin-top:22px"><h2>${esc(c)}</h2><div class="grid">${g[c].map(card).join('')}</div></section>`).join('')}
- return `<div class="grid">${l.map(t==='pj'?cardPJ:card).join('')}</div>`})}</div>`}
+ if(t==='pj')return porJug(l);return `<div class="grid">${l.map(card).join('')}</div>`})}</div>`}
 
 /* ---------- ficha ---------- */
 /* ---------- jugadores: quiénes son, en qué estado están y qué personajes juegan ----------
@@ -194,7 +193,10 @@ const creaJ=(n,st='Activo',cta='')=>{const e=blank('jugador',nomJ(n));e.status=s
 function jugDe({cta='',de='',j=''}){const J=all('jugador');let e=cta&&J.find(x=>x.cta===cta);if(!e)for(const n of[de,j]){if(e||!n?.trim())continue;e=J.find(x=>norm(x.name)===norm(n)&&(!cta||!x.cta))}
  if(e){if(cta&&!e.cta)upd(e.id,x=>{x.cta=cta});return e.id}const n=(de||j||'').trim();return n?creaJ(n,'Activo',cta):''}
 const pone=(id,j)=>upd(id,e=>{e.f.jug=j?[j]:[];if(e.h)e.h.jug=j?ent(j).name:''});
-const cardPJ=e=>`<div class="pjc">${card(e,true)}<button class="b" data-a="asoc" data-id="${e.id}" aria-label="Jugador de ${esc(e.name)}: ${esc(jugs(e).map(j=>j.name).join(', ')||'sin asociar')}. Cambiar">${ic('jugador')}${esc(jugs(e).map(j=>j.name).join(', ')||'Asociar jugador')}</button></div>`;
+const cardPJ=e=>`<div class="pjc">${card(e,true)}<button class="b ${jugs(e).length?'q':''}" data-a="asoc" data-id="${e.id}" aria-label="${jugs(e).length?'Cambiar el jugador':'Asociar un jugador'} de ${esc(e.name)}">${ic('jugador')}${jugs(e).length?'Cambiar jugador':'Asociar jugador'}</button></div>`;
+/* un grupo por jugador, con su nombre de título; primero los que están jugando y al final los personajes sin jugador */
+const porJug=l=>{const o=[...T.jugador.st.slice(0,3),'','Inactivo'],vivo=e=>T.pj.st.indexOf(e.status),J=[...new Set(l.flatMap(jugs))].sort((a,b)=>o.indexOf(estJ(a))-o.indexOf(estJ(b))||a.name.localeCompare(b.name,'es')),g=(t,x)=>`<section class="gj"><div class="row sp">${t}<span class="soft">${PLU(x.length,'personaje','personajes')}</span></div><div class="grid">${x.sort((a,b)=>vivo(a)-vivo(b)||a.name.localeCompare(b.name,'es')).map(cardPJ).join('')}</div></section>`,s=l.filter(e=>!jugs(e).length);
+ return J.map(j=>g(`<h2><a href="#${j.id}">${esc(j.name)}</a>${tag(estJ(j))}</h2>`,l.filter(e=>jugs(e).includes(j)))).join('')+(s.length?g('<h2>Sin jugador</h2>',s):'')};
 const selJ=e=>{const s=estJ(e);return `<select data-jst="${e.id}" aria-label="Estado de ${esc(e.name)}">${s?'':'<option value="" selected>Sin marcar</option>'}${T.jugador.st.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>`};
 const filaJ=e=>{const p=pjsDe(e.id);return `<article class="hg jug ${estJ(e)==='Inactivo'?'ina':''}"><div class="jh"><a href="#${e.id}">${esc(e.name)}</a>${selJ(e)}</div>${ctaDe(e)?`<p class="soft">Con cuenta en God Forge</p>`:''}<div class="chips">${p.map(x=>`<a class="chip" href="#${x.id}">${RPG.avImg(avE(x),28)}${esc(x.name)}${x.status==='Activo'?'':` <small>${esc(x.status||'')}</small>`}</a>`).join('')}<button class="chip" data-a="sumaP" data-id="${e.id}">${ic('mas')}Personaje</button></div></article>`};
 function vJug(){S.mq='';return `<div class="ban b-jugador" role="img" aria-label="Ilustración en pixel art: ${BAN.jugador}"></div><div class="row sp"><h1>Jugadores</h1><div class="row"><button class="b go" data-a="nj">${ic('mas')}Nuevo jugador</button><button class="b" data-a="invitar">${ic('enviar')}Invitar</button></div></div>
