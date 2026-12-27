@@ -67,5 +67,5 @@ dialog:has(.cartah[class*=es-]){--f:var(--ec)}
 
 /* lo recortado lleva el foco por dentro */
 :is(.card,.dl,.sec1,.esc,.sc,.co,.empty,.dat,.vida,.car2,.cap,.ops,.mini,.pc,.ens,.clt,.bos>div,.apt,.mcb,.bolsa,.hg,.we,.wdia p,.gi,.lado,.sisl,.pilaE>.li,.pers li,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.chip,.seg button,.navj a,.tag,.x,.mod,.li[aria-pressed=true]):focus-visible{outline-offset:-4px}
-/* zona de la hora en el iPhone. Los iOS nuevos no informan su altura, pero la pintan del color de lo que esté fijo arriba: por eso siempre hay una franja */
-@media(display-mode:standalone){body::before{content:"";position:fixed;inset:0 0 auto;height:max(env(safe-area-inset-top),12px);background:var(--color-background-body);z-index:8;pointer-events:none}.seg.pin{top:calc(12px + env(safe-area-inset-top))}}
+/* zona de la hora en el iPhone. Los iOS nuevos no informan su altura, pero la pintan del color de lo que esté fijo arriba: por eso siempre hay una franja. Empieza 100 px más arriba porque, con el teclado abierto, no la pintan y el contenido se veía detrás de la hora */
+@media(display-mode:standalone){body::before{content:"";position:fixed;inset:-100px 0 auto;height:calc(100px + max(env(safe-area-inset-top),12px));background:var(--color-background-body);z-index:8;pointer-events:none}.seg.pin{top:calc(12px + env(safe-area-inset-top))}}

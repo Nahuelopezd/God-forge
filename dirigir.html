@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css?v=20261227g">
-<link rel="stylesheet" href="hoja.css?v=20261227g">
+<link rel="stylesheet" href="mesa.css?v=20261227h">
+<link rel="stylesheet" href="hoja.css?v=20261227h">
 <style>.pilaE{margin:14px 0;padding:4px 16px;border:1px solid var(--cta-l,#f59b2d);border-radius:var(--radius-container)}.pilaE .li{cursor:default;flex-wrap:wrap;gap:10px}.pilaE .li>span{flex:1 1 180px}</style>
-<link rel="stylesheet" href="pixel.css?v=20261227g">
+<link rel="stylesheet" href="pixel.css?v=20261227h">
 </head>
 <body>
 <nav id="side" aria-label="Módulos"></nav>
@@ -23,19 +23,19 @@
 <nav id="tabs" aria-label="Principal"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/iconos.js?v=20261227g"></script>
-<script src="js/sistemas.js?v=20261227g"></script>
-<script src="js/avatar.js?v=20261227g"></script>
-<script src="js/hoja.js?v=20261227g"></script>
-<script src="js/aprende.js?v=20261227g"></script>
-<script src="js/emblemas.js?v=20261227g"></script>
-<script src="js/estandarte.js?v=20261227g"></script>
-<script src="js/lugares.js?v=20261227g"></script>
-<script src="js/eventos.js?v=20261227g"></script>
+<script src="js/iconos.js?v=20261227h"></script>
+<script src="js/sistemas.js?v=20261227h"></script>
+<script src="js/avatar.js?v=20261227h"></script>
+<script src="js/hoja.js?v=20261227h"></script>
+<script src="js/aprende.js?v=20261227h"></script>
+<script src="js/emblemas.js?v=20261227h"></script>
+<script src="js/estandarte.js?v=20261227h"></script>
+<script src="js/lugares.js?v=20261227h"></script>
+<script src="js/eventos.js?v=20261227h"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/mundos.js?v=20261227g"></script>
-<script src="js/avisos.js?v=20261227g"></script>
+<script src="js/mundos.js?v=20261227h"></script>
+<script src="js/avisos.js?v=20261227h"></script>
 <script>
 /* sin envolver: js/lugares.js y js/eventos.js usan estos mismos nombres */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -253,6 +253,7 @@ function vEdit(id){let e=S.draft?.id===id?S.draft:null;
  e.f??={};e.rels??=[];e.tags??=[];const der=e.type==='pj'&&e.h?.listo?Object.keys(RPG.campos(e.h)):[],d={...T[e.type],f:T[e.type].f.filter(x=>!der.includes(x[0]))},isNew=!ent(id);
  const inp=(k,l,ty,o)=>{const v=e.f[k]??'',i='f-'+k;
   if(e.type==='lugar'&&k==='niv')return nivS(e);if(e.type==='lugar'&&k==='en')return `<div class="fd"><span class="lab">${l}</span>${reg('en',enV)}</div>`;
+  if(e.type==='lugar'&&k==='tipo')return `<div class="fd">${reg('tip',tipV)}${reg('tip2',tipO)}</div>`;
   if(k==='raza')return `<div class="fd"><span class="lab" id="l-raza">${l}</span>${reg('esp',espF)}</div>`;
   if(ty==='cuando')return `<div class="fd" style="grid-column:1/-1"><span class="lab">Fecha en tu mundo</span>${reg('cu',cuV)}</div>`;
   if(ty==='ref')return `<div class="fd"><span class="lab">${l}</span>${reg('ref-'+k,()=>`<div class="chips">${(S.draft?.f[k]||[]).filter(ent).map(x=>`<button type="button" class="chip" data-a="unref" data-k="${k}" data-id="${x}" aria-label="Quitar ${esc(ent(x).name)}">${esc(ent(x).name)} ${ic('cerrar')}</button>`).join('')}<button type="button" class="chip" data-a="ref" data-k="${k}">${ic('mas')}Elegir</button></div>`)}</div>`;
