@@ -10,6 +10,8 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - `js/mundos.js`: puerta a Supabase de `dirigir.html` (`window.GF_DB`). Cada partida tiene su mundo en la tabla `fichas`. También guarda primero en el navegador.
 - `js/importar.js`: lee una hoja de D&D en PDF, JPG o PNG y la pasa a personaje (`RPG.importar`). Corre entero en el navegador: el archivo no se sube. Pantalla en `index.html`, ruta `importar`.
 - `js/avisos.js`: la campana, su panel, las fechas y los mensajes a la mesa (`window.AVISOS`). Lo usan las dos páginas. Los avisos los escribe la base con triggers; los recordatorios se crean al consultar `mis_avisos()`. También el pedido de corrección: vive en `envios.pedido` y se cierra cuando el jugador manda el personaje de nuevo. Los errores los encuentra `RPG.repaso(p)`.
+- `sw.js` y `manifest.webmanifest`: notificaciones al teléfono y web en la pantalla de inicio. `sw.js` no guarda páginas y usa los textos de `js/avisos.js` (`GF_TX`).
+- `supabase/functions/empujar/`: cifra y manda las notificaciones. La llama la base al crear un aviso (`privado.empujar`) y cada 5 minutos (`privado.ronda`). Las claves viven en `privado.empuje`: no se copian a ningún lado.
 - `lib/`: lectores de PDF (pdf.js) y de imágenes (Tesseract), sin tocar. Se bajan recién al usarlos.
 - `data/importar.json`: nombres en inglés y posición de los casilleros de las planillas 2014 y 2024. Se genera con `herramientas/importar.py`.
 - `js/aprende.js`: textos para aprender a dirigir y one-shots.
@@ -30,11 +32,10 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 
 ## Antes de dar algo por terminado
 
-Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py` y `pruebas/avisos.py`, y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
+Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
 
 ## Pendiente
 
 - El gestor viejo sigue como artefacto de Claude, solo como respaldo: ya no se actualiza.
 - Importar: solo D&D. La letra manuscrita se lee en parte.
-- Avisos: se ven con la web abierta. Falta el aviso al teléfono (service worker, clave VAPID y una función que envíe).
 - Entrar con Google, y emails propios para recuperar la contraseña.
