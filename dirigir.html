@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css?v=20261227b">
-<link rel="stylesheet" href="hoja.css?v=20261227b">
+<link rel="stylesheet" href="mesa.css?v=20261227c">
+<link rel="stylesheet" href="hoja.css?v=20261227c">
 <style>.pilaE{margin:14px 0;padding:4px 16px;border:1px solid var(--cta-l,#f59b2d);border-radius:var(--radius-container)}.pilaE .li{cursor:default;flex-wrap:wrap;gap:10px}.pilaE .li>span{flex:1 1 180px}</style>
-<link rel="stylesheet" href="pixel.css?v=20261227b">
+<link rel="stylesheet" href="pixel.css?v=20261227c">
 </head>
 <body>
 <nav id="side" aria-label="Módulos"></nav>
@@ -23,15 +23,15 @@
 <nav id="tabs" aria-label="Principal"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/iconos.js?v=20261227b"></script>
-<script src="js/sistemas.js?v=20261227b"></script>
-<script src="js/avatar.js?v=20261227b"></script>
-<script src="js/hoja.js?v=20261227b"></script>
-<script src="js/aprende.js?v=20261227b"></script>
+<script src="js/iconos.js?v=20261227c"></script>
+<script src="js/sistemas.js?v=20261227c"></script>
+<script src="js/avatar.js?v=20261227c"></script>
+<script src="js/hoja.js?v=20261227c"></script>
+<script src="js/aprende.js?v=20261227c"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/mundos.js?v=20261227b"></script>
-<script src="js/avisos.js?v=20261227b"></script>
+<script src="js/mundos.js?v=20261227c"></script>
+<script src="js/avisos.js?v=20261227c"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -296,7 +296,7 @@ function fight(id){const e=ent(id);if((S.L.cs||[]).some(c=>c.ref===id)){toast(`$
 /* ---------- hojas ---------- */
 function sheet(t,h){document.body.append(tel);dlg.innerHTML=`<div class="st"><h2>${t}</h2><button class="x" data-a="close" aria-label="Cerrar">${ic('cerrar')}</button></div>${h}`;fill(dlg);if(!dlg.open){dlg.tabIndex=-1;dlg.showModal();if(document.activeElement?.matches('.st .x'))dlg.focus()}dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-function picker(o){S.pk=o;S.pq='';sheet(o.t,`<input id="pq" type="search" placeholder="Buscar" aria-label="Buscar ficha" autocomplete="off">`+reg('pk',()=>{const s=new Set(o.sel());const l=find(S.pq,o.types,30).filter(e=>e.id!==o.self);return `<div class="res">${l.map(e=>`<button type="button" class="li" data-a="pk" data-id="${e.id}" aria-pressed="${s.has(e.id)}"><span class="ico h-${e.type}">${s.has(e.id)?ic('ok'):`<i class="chi e-${e.type}"></i>`}</span><span><b>${esc(e.name)}</b><small>${esc(sub(e))}</small></span></button>`).join('')}</div>${S.pq.trim()&&!byName(S.pq)?`<div class="chips" style="margin-top:12px">${(o.types||K).map(k=>`<button type="button" class="chip" data-a="pknew" data-t="${k}">${ic('mas')}${nueva(k)}: ${esc(S.pq)}</button>`).join('')}</div>`:''}`}));setTimeout(()=>$('#pq')?.focus(),60)}
+function picker(o){S.pk=o;S.pq='';sheet(o.t,`${o.pre||''}<input id="pq" type="search" placeholder="Buscar" aria-label="Buscar ficha" autocomplete="off">`+reg('pk',()=>{const s=new Set(o.sel());const l=find(S.pq,o.types,30).filter(e=>e.id!==o.self);return `<div class="res">${l.map(e=>`<button type="button" class="li" data-a="pk" data-id="${e.id}" aria-pressed="${s.has(e.id)}"><span class="ico h-${e.type}">${s.has(e.id)?ic('ok'):`<i class="chi e-${e.type}"></i>`}</span><span><b>${esc(e.name)}</b><small>${esc(sub(e))}</small></span></button>`).join('')}</div>${S.pq.trim()&&!byName(S.pq)?`<div class="chips" style="margin-top:12px">${(o.types||K).map(k=>`<button type="button" class="chip" data-a="pknew" data-t="${k}">${ic('mas')}${nueva(k)}: ${esc(S.pq)}</button>`).join('')}</div>`:''}`}));if(!o.pre)setTimeout(()=>$('#pq')?.focus(),60)}
 const peek=id=>{sheet(T[ent(id).type].one,reg('peek',()=>ficha(id,1)))};
 const tel=$('#toast');
 function toast(t,a){const el=tel;el.innerHTML=`<span>${esc(t)}</span>${a?`<button class="b" data-a="ta">${a[0]}</button>`:''}`;S.ta=a?.[1];el.hidden=false;(dlg.open?dlg:document.body).append(el);clearTimeout(S.tt);S.tt=setTimeout(()=>el.hidden=true,a?9000:3200)}
@@ -324,7 +324,7 @@ const A={
   toast(`${e.name} ya no está en tus jugadores.${fuera?' Su cuenta salió de la partida.':''}`,['Deshacer',()=>{for(const x of[e,...p]){S.E.set(x.id,x);put('entries/'+x.id,clean(x))}index();patch()}])},
  asoc(b){hojaAsoc(b.dataset.id)},aso2(b){const e=ent(b.dataset.id),j=b.dataset.j;pone(e.id,j);dlg.close();toast(j?`${ent(j).name} juega a ${e.name}.`:`${e.name} quedó sin jugador.`)},
  asoN(b){const e=ent(b.dataset.id),x=e.h&&envDe(e.h.id),j=jugDe({cta:x?.dueno,de:x?.de,j:b.dataset.n});pone(e.id,j);dlg.close();toast(`${ent(j).name} juega a ${e.name}.`)},
- sumaP(b){const j=b.dataset.id;picker({t:`Personajes de ${esc(ent(j).name)}`,types:['pj'],sel:()=>pjsDe(j).map(e=>e.id),pick(x){pone(x,(ent(x).f?.jug||[]).includes(j)?'':j)}})},
+ sumaP(b){const j=b.dataset.id;picker({t:`Personajes de ${esc(ent(j).name)}`,pre:invP(ent(j)),types:['pj'],sel:()=>pjsDe(j).map(e=>e.id),pick(x){pone(x,(ent(x).f?.jug||[]).includes(j)?'':j)}})},
  nj(){sheet('Nuevo jugador',`<form id="njf" class="fd" style="gap:16px"><label class="fd"><span class="lab">Nombre</span><input name="n" maxlength="60" autocomplete="off" required></label><label class="fd"><span class="lab">Estado</span><select name="s">${T.jugador.st.map(s=>`<option>${s}</option>`).join('')}</select></label><p class="soft" id="nje" role="alert"></p><div class="row"><button class="b go">Crear jugador</button></div></form>`);$('#njf input').focus()},
  ctaN(b){const m=S.mie[S.c].find(x=>x.usuario===b.dataset.u),id=creaJ(m.nombre,'Activo',m.usuario);toast(`${ent(id).name} ya está en tus jugadores.`)},
  ctaE(b){const m=S.mie[S.c].find(x=>x.usuario===b.dataset.u);sheet(`¿Quién es ${esc(m.nombre)}?`,`<div class="res">${all('jugador').filter(e=>!ctaDe(e)).sort((a,b)=>a.name.localeCompare(b.name,'es')).map(e=>`<button type="button" class="li" data-a="cta2" data-u="${m.usuario}" data-id="${e.id}"><span class="ico h-jugador">${ic('jugador')}</span><span><b>${esc(e.name)}</b><small>${esc(pjsDe(e.id).map(p=>p.name).join(', ')||'Sin personajes')}</small></span></button>`).join('')}</div>`)},
@@ -437,6 +437,8 @@ const waP=()=>'https://wa.me/?text='+encodeURIComponent(mensajeP());
 const pintaP=()=>{const m=$('#pm');if(!m)return;m.value=mensajeP();$('#pw').href=waP();for(const c of $$('[data-a=pedJ]')){const on=norm(c.textContent)===norm(S.ped.j);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)}};
 /* al mandar el link queda la ficha reservada, para ver quién falta */
 const reserva=()=>{const p=S.ped,j=p.j.trim(),e0=ent(p.id),e=e0?copy(e0):blank('pj');if(e0&&!e0.esp)return;if(!e0){e.id=p.id;e.status='Reserva'}const b=p.n||(j?`Personaje de ${j}`:'Personaje invitado');let n=b,i=2;while(byName(n)&&byName(n)!==p.id)n=`${b} ${i++}`;e.name=n;e.esp={j,n:p.n};if(j)e.f.jug=[jugDe({j})];if(e0&&JSON.stringify(clean(e0))===JSON.stringify(clean(e)))return;saveE(e)};
+/* invitación dentro de «+ Personaje»: link a nombre de ese jugador. Si ya tiene uno sin usar, es el mismo */
+const invP=e=>{const y=pjsDe(e.id).find(x=>x.esp&&!hs(x)&&!x.h);S.ped={id:y?.id||'pj-'+rid(),j:e.name,n:y?.esp.n||''};return `<section class="invp"><h3>Invitar a crear uno nuevo</h3>${cod()?`<p class="soft">${y?`${esc(e.name)} ya tiene un link sin usar. Podés mandarlo de nuevo.`:`${esc(e.name)} lo arma en su teléfono y entra en «${esc(part().name)}».`}</p><div class="row dos"><button type="button" class="b go" data-a="pedL">${ic('copiar')}Copiar link</button><a class="b" href="${esc(waP())}" data-a="pedW" target="_blank" rel="noopener">${ic('enviar')}WhatsApp</a></div>`:'<p class="soft">Este mundo todavía no se guardó en tu cuenta. Revisá la conexión y volvé a abrir este panel.</p>'}</section><h3 class="invt">Elegir uno de este mundo</h3>`};
 const pedir=(e,n='')=>{S.ped={id:e?.id||'pj-'+rid(),j:e?.esp?.j??(e?.f?.jug||[]).map(i=>ent(i)?.name).filter(Boolean)[0]??'',n:e?e.esp?e.esp.n||'':e.name:n};const J=all('jugador').filter(x=>estJ(x)!=='Inactivo');
  sheet(S.ped.n?`Link para ${esc(S.ped.n)}`:'Link para un jugador',`<div class="fd" style="gap:14px"><label class="fd"><span class="lab">¿Quién lo juega? (opcional)</span><input id="pj" value="${esc(S.ped.j)}" maxlength="40" autocomplete="off" placeholder="Nombre del jugador"></label>${J.length?`<div class="chips">${J.map(x=>`<button type="button" class="chip" data-a="pedJ">${esc(x.name)}</button>`).join('')}</div>`:''}<div class="row"><button type="button" class="b go" data-a="pedC">${ic('copiar')}Copiar mensaje</button><a class="b" id="pw" data-a="pedW" target="_blank" rel="noopener">${ic('enviar')}Abrir WhatsApp</a><button type="button" class="b q" data-a="pedL">Copiar solo el link</button></div><label class="fd"><span class="lab">Mensaje</span><textarea id="pm" readonly style="min-height:170px;overflow-wrap:anywhere"></textarea></label><p class="soft">El link abre la creación desde cero en ${sis().n}. ${e&&!e.esp?'Cuando te lo envíe, la hoja va a esta ficha.':'Queda una ficha en Reserva hasta que te lo envíe.'}</p></div>`);pintaP()};
 document.addEventListener('input',ev=>{if(ev.target.id==='pj'){S.ped.j=ev.target.value;pintaP()}});

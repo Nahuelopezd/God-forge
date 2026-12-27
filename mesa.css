@@ -185,3 +185,4 @@ dialog h1{font:var(--font-weight-semibold) var(--font-size-xl)/1.25 var(--font-f
 .jav{display:grid;gap:10px;margin-top:20px}.pjc{display:grid;grid-template-rows:1fr auto;gap:6px;align-content:start}.pjc>.b{justify-self:start}
 .hg.quienj{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:var(--spacing-4)}.quienj>span{display:grid;gap:2px}
 .jhs{display:flex;align-items:center;gap:4px;margin-inline-end:-8px}
+.invp{display:grid;gap:10px;margin-bottom:24px}.invt{margin-bottom:10px}

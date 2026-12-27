@@ -277,7 +277,7 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 
 
 - **Ingresar personaje:** está donde falta una hoja: la ficha, el armado, invitar, la Mesa y Nuevo personaje. Lista lo que enviaron desde su cuenta y debajo acepta un código. Desde una ficha, la hoja va a esa ficha.
-- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. Personajes agrupa por jugador: el nombre del jugador es el título, primero los activos, y al final «Sin jugador». El botón debajo de cada tarjeta lo asocia o lo cambia. El tacho elimina al jugador: sus personajes quedan sin jugador, y si tiene cuenta se ofrece sacarla de la partida. Se puede deshacer.
+- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. Personajes agrupa por jugador: el nombre del jugador es el título, primero los activos, y al final «Sin jugador». El botón debajo de cada tarjeta lo asocia o lo cambia. El tacho elimina al jugador: sus personajes quedan sin jugador, y si tiene cuenta se ofrece sacarla de la partida. Se puede deshacer. «+ Personaje» abre con la invitación (link a nombre de ese jugador, para copiar o mandar por WhatsApp) y debajo los personajes que ya están en el mundo.
 - **Ícono en el iPhone:** todo lo fijo arriba o abajo suma `env(safe-area-inset-*)`.
 
 ## Habilidades por origen
