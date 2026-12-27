@@ -308,6 +308,11 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Idiomas** en el paso Origen, en grupos por origen con su cupo. Reglas en `idiomas()` y `SUID`.
 - **Paso Rasgos:** elecciones de clase (`ELC`) y de subclase (`ELS`), mejoras por nivel, compañeros, origen y herramientas. Un grupo completo se pliega y deja «Cambiar».
 - **Compañeros** en `compas()`: los números salen del nivel. En la hoja, una tarjeta con vida (−5, −1, +1, +5) y ataques para tirar. El descanso largo los cura.
+- **Especie de un NPC o personaje sin hoja:** lista propia con miniatura, buscador y opción de escribir otra. El valor sigue siendo texto; la miniatura sale de `RPG.razaDe`. El botón (`.sela`) se ve como un campo.
+- **Solo DM:** etiqueta en los campos que son guía para quien dirige. Es un recordatorio: el permiso real está en la base, donde solo quien dirige lee `fichas`.
+- **Editar un personaje terminado:** nunca vuelve al asistente. Una pantalla con las secciones (selector en el celular, filtros en la compu), una marca en las que tienen algo sin completar, y abajo Cancelar y Guardar siempre a la vista. «Cambiar hechizos» abre solo esa sección, con los elegidos arriba para quitarlos.
+- **Subir de nivel:** dos o tres pasos. 1: a qué clase va el nivel, con las que no se pueden sumar atenuadas y qué les falta, y los PG (fijo o dado). 2: solo lo que ese nivel pide elegir; una tarjeta no desaparece al completarla. 3: hechizos, si esa clase lanza. Al terminar, aviso con Deshacer.
+- **Equipo del paquete:** sacar un arma la vende a mitad de precio, y la etiqueta dice por cuánto.
 - **Origen:** ideas propias en `ORI`, un botón «Al azar» y texto libre.
 - **Te falta completar:** tarjeta con borde naranja al inicio de la hoja, lleva al primer paso pendiente. Se puede ocultar.
 - **Guardado:** `idm` e `idx` idiomas, `ecl` elecciones, `mej` mejoras, `com` compañeros, `ori` origen, `her` herramientas, `plan` planos.

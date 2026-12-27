@@ -3,7 +3,7 @@ import fs from'fs';
 const DE='node_modules/pixelarticons/',I={
  mesa:'dashboard-o-grid',vivo:'play',buscar:'search',indice:'menu',mas:'plus',menos:'minus',atras:'chevron-left',cerrar:'close',ok:'check',sube:'chevron-up',baja:'chevron-down',pts:'more-horizontal',
  sesion:'calendar',jugador:'user',pj:'shield',npc:'avatar-circle',faccion:'flag',lugar:'map-pin',hook:'anchor',mision:'bookmark',objeto:'diamond-gem',lore:'book-open',partidas:'map',grupo:'users',
- enviar:'send',copiar:'copy',libro:'book-open',inicio:'home',ojo:'eye',ojono:'eye-off',campana:'bell',compartir:'share',masi:'plus-box',borrar:'trash'};
+ enviar:'send',copiar:'copy',libro:'book-open',inicio:'home',ojo:'eye',ojono:'eye-off',campana:'bell',compartir:'share',masi:'plus-box',borrar:'trash',nivel:'arrow-up'};
 I.mesa='grid-2x2-2';
 const o={};for(const[k,n]of Object.entries(I))o[k]=[...fs.readFileSync(`${DE}svg/${n}.svg`,'utf8').matchAll(/ d="([^"]+)"/g)].map(m=>m[1]).join('');
 // el dado no está en la colección: dibujado acá, con la misma grilla

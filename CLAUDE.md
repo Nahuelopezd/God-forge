@@ -17,6 +17,7 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - `data/importar.json`: nombres en inglés y posición de los casilleros de las planillas 2014 y 2024. Se genera con `herramientas/importar.py`.
 - `js/aprende.js`: textos para aprender a dirigir y one-shots.
 - `js/hoja.js`: reglas, creación y hoja de personaje. `RPG.calc(p)` deduce todo de la ficha.
+  Un personaje terminado (`listo`) ya no usa el asistente: `R.crear` muestra la edición (`editaV`) o la subida de nivel (`nivelV`). `R.ed` guarda cómo estaba, para Cancelar. `subeN` aplica el nivel; `pgt` son los PG de más o de menos por tirar dados.
 - `js/sistemas.js`: datos de cada sistema. `js/wiki.js`: wiki y «Aprender». `js/avatar.js`: avatares.
 - `data/`: reglas y hechizos. `supabase/migrations/`: tablas y permisos.
 - `pixel.css`: la forma pixel art de botones, tarjetas, campos y filtros. Carga después de los demás estilos.
@@ -36,11 +37,12 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 
 Si cambió un archivo de `js/` o un `.css`, subir el número de `?v=` en `index.html` y `dirigir.html`: así nadie queda con archivos viejos.
 
-Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py`, `pruebas/jugadores.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
+Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py`, `pruebas/jugadores.py`, `pruebas/niveles.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
 
 ## Pendiente
 
 - El gestor viejo sigue como artefacto de Claude, solo como respaldo: ya no se actualiza.
+- Subir de nivel: solo D&D. En Dungeon World y Daggerheart todavía no hay cómo cambiar el nivel.
 - Importar: solo D&D. La letra manuscrita se lee en parte.
 - Entrar con Google, y emails propios para recuperar la contraseña.
 
@@ -48,3 +50,4 @@ Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/
 
 - Rama `respaldo-antes-pixel`: la web completa antes de los botones e íconos pixel art (27/12/2026).
 - Rama `respaldo-antes-tarjetas`: con botones e íconos pixel art, antes de tarjetas, campos y filtros (27/12/2026).
+- Rama `respaldo-antes-niveles`: antes de la edición con Guardar, la venta de equipo y Subir de nivel (27/12/2026).
