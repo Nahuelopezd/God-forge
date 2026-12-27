@@ -9,6 +9,8 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - `js/nube.js`: puerta a Supabase de `index.html` (`window.NUBE`). Primero guarda en el navegador y después sube.
 - `js/mundos.js`: puerta a Supabase de `dirigir.html` (`window.GF_DB`). Cada partida tiene su mundo en la tabla `fichas`. También guarda primero en el navegador.
 - `js/importar.js`: lee una hoja de D&D en PDF, JPG o PNG y la pasa a personaje (`RPG.importar`). Corre entero en el navegador: el archivo no se sube. Pantalla en `index.html`, ruta `importar`.
+- `js/lugares.js`: los lugares del mundo (continente, reino, país, ciudad, locación), sus cartas, el árbol, la ficha y el diseñador de estandartes. Usa los nombres globales de `dirigir.html` (`S`, `T`, `ent`, `all`, `reg`…), por eso el código de esa página no va envuelto. `nivL(e)` deduce el nivel de las fichas viejas por su tipo.
+- `js/estandarte.js`: dibuja estandartes, muros y mapas en pixel art (`EST`). Se guardan claves en `e.est`; todo pasa por `EST.limpio`. `js/emblemas.js`: 87 emblemas de game-icons.net (CC BY 3.0, hay que mantener el crédito), hechos con `herramientas/emblemas.py`.
 - `js/avisos.js`: la campana, su panel, las fechas y los mensajes a la mesa (`window.AVISOS`). Lo usan las dos páginas. Los avisos los escribe la base con triggers; los recordatorios se crean al consultar `mis_avisos()`. También el pedido de corrección: vive en `envios.pedido` y se cierra cuando el jugador manda el personaje de nuevo. Los errores los encuentra `RPG.repaso(p)`.
 - `sw.js` y `manifest.webmanifest`: notificaciones al teléfono y web en la pantalla de inicio. `sw.js` no guarda páginas y usa los textos de `js/avisos.js` (`GF_TX`).
 - `supabase/functions/empujar/`: cifra y manda las notificaciones. La llama la base al crear un aviso (`privado.empujar`) y cada 5 minutos (`privado.ronda`). Las claves viven en `privado.empuje`: no se copian a ningún lado.
@@ -37,7 +39,7 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 
 Si cambió un archivo de `js/` o un `.css`, subir el número de `?v=` en `index.html` y `dirigir.html`: así nadie queda con archivos viejos.
 
-Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py`, `pruebas/jugadores.py`, `pruebas/niveles.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
+Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/avisos.py`, `pruebas/jugadores.py`, `pruebas/niveles.py`, `pruebas/lugares.py` y `pruebas/notificaciones.py` (más `cifrado.mjs` y `sw.mjs` con node), y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
 
 ## Pendiente
 
@@ -51,3 +53,4 @@ Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/
 - Rama `respaldo-antes-pixel`: la web completa antes de los botones e íconos pixel art (27/12/2026).
 - Rama `respaldo-antes-tarjetas`: con botones e íconos pixel art, antes de tarjetas, campos y filtros (27/12/2026).
 - Rama `respaldo-antes-niveles`: antes de la edición con Guardar, la venta de equipo y Subir de nivel (27/12/2026).
+- Rama `respaldo-antes-estandartes`: antes de la jerarquía de lugares y los estandartes (27/12/2026).

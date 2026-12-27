@@ -1,0 +1,8 @@
+Emblemas de los estandartes (js/emblemas.js)
+
+Obra original: game-icons.net, de Lorc, Delapouite y otros autores.
+Lista completa de autores: https://game-icons.net/about.html#authors
+Licencia: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Cambios: se eligieron 87 dibujos y se pasaron a pixel art de 32 x 32 puntos con herramientas/emblemas.py.
