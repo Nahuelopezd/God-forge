@@ -149,7 +149,7 @@ Cómo se componen:
 
 ### Cartas de tarot
 
-Los diez módulos en Mesa son un mazo. El orden es fijo y el número romano sale de ese orden: I Sesiones, II Jugadores, III Personajes, IV NPCs, V Facciones, VI Lugares, VII Plot hooks, VIII Misiones, IX Objetos, X Lore.
+Los once módulos en Mesa son un mazo. El orden es fijo y el número romano sale de ese orden: I Sesiones, II Jugadores, III Personajes, IV NPCs, V Facciones, VI Lugares, VII Eventos, VIII Plot hooks, IX Misiones, X Objetos, XI Lore.
 
 De arriba hacia abajo:
 
@@ -165,7 +165,7 @@ Una línea fina del color del módulo recorre el interior.
 - Los números romanos se dibujan en píxeles. En letra gótica el V se confunde con una P.
 - El objeto principal entra en los 155 píxeles del centro. El resto aparece solo en cartas más anchas.
 - Hasta 1199 px de ancho, el mazo es una sola fila que se desliza y frena carta por carta. La carta cortada en el borde avisa que hay más. Tiene flechas en el título y recuerda su lugar al volver a Mesa.
-- Desde 1200 px se ven las diez, en dos filas de cinco.
+- Desde 1200 px se ven las once, en dos filas: seis y cinco.
 - Índice y Crear ficha siguen con botones compactos, porque ahí se busca rápido.
 
 ### Objetos sueltos
@@ -184,7 +184,7 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 2. No usar un color de módulo para otra cosa que ese módulo. Los estados usan Badge.
 3. Un solo botón principal por zona.
 4. En vivo manda la legibilidad: sin letra gótica, controles de 44 px o más y nada que se mueva solo.
-5. Contraste mínimo de 4,5:1 en el texto, salvo controles desactivados y combatientes fuera de combate. Los diez pares de color miden entre 4,96 y 8,5 en Gothic, y entre 5,76 y 13,3 en Neutral.
+5. Contraste mínimo de 4,5:1 en el texto, salvo controles desactivados y combatientes fuera de combate. Los once pares de color miden entre 4,96 y 8,5 en Gothic, y entre 5,76 y 13,3 en Neutral.
 
 ## Partidas, sistemas y hojas de personaje
 
@@ -311,6 +311,7 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Especie de un NPC o personaje sin hoja:** lista propia con miniatura, buscador y opción de escribir otra. El valor sigue siendo texto; la miniatura sale de `RPG.razaDe`. El botón (`.sela`) se ve como un campo.
 - **Solo DM:** etiqueta en los campos que son guía para quien dirige. Es un recordatorio: el permiso real está en la base, donde solo quien dirige lee `fichas`.
 - **Lugares:** se recorren como cartas. Reinos y países muestran su estandarte colgado en un muro (el reino suma antorchas), los continentes un mapa y el resto una de las diez ilustraciones. Al entrar, las cartas de adentro bajan con una animación corta. Arriba va el camino (`.miga`). `Árbol` muestra todo junto. Lo que no tiene lugar va en «Sin ubicar».
+- **Eventos:** violeta (`.h-evento`) y fogata. Con día y mes, el ícono pasa a ser la fecha (`.fdi`). El módulo agrupa: en curso, por venir, ya pasó y evitado, cada grupo por fecha. En Mesa se ven los que están en curso y los tres que siguen.
 - **Estandartes:** 64 × 96 puntos, a escala entera (1, 2 o 3). Tela, corte, bordado y emblema se cambian con flechas o tocando la muestra; hay cuatro colores (principal, secundario, bordado y emblema) de una paleta de 21. La vista previa queda siempre visible. Sin diseño propio sale uno fijo para esa ficha, y un país usa los colores de su reino.
 - **Editar un personaje terminado:** nunca vuelve al asistente. Una pantalla con las secciones (selector en el celular, filtros en la compu), una marca en las que tienen algo sin completar, y abajo Cancelar y Guardar siempre a la vista. «Cambiar hechizos» abre solo esa sección, con los elegidos arriba para quitarlos.
 - **Subir de nivel:** dos o tres pasos. 1: a qué clase va el nivel, con las que no se pueden sumar atenuadas y qué les falta, y los PG (fijo o dado). 2: solo lo que ese nivel pide elegir; una tarjeta no desaparece al completarla. 3: hechizos, si esa clase lanza. Al terminar, aviso con Deshacer.
