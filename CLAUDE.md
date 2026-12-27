@@ -8,6 +8,9 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - `dirigir.html`: el gestor de quien dirige (mesa, en vivo, fichas, aprender a dirigir). Pide sesión.
 - `js/nube.js`: puerta a Supabase de `index.html` (`window.NUBE`). Primero guarda en el navegador y después sube.
 - `js/mundos.js`: puerta a Supabase de `dirigir.html` (`window.GF_DB`). Cada partida tiene su mundo en la tabla `fichas`. También guarda primero en el navegador.
+- `js/importar.js`: lee una hoja de D&D en PDF, JPG o PNG y la pasa a personaje (`RPG.importar`). Corre entero en el navegador: el archivo no se sube. Pantalla en `index.html`, ruta `importar`.
+- `lib/`: lectores de PDF (pdf.js) y de imágenes (Tesseract), sin tocar. Se bajan recién al usarlos.
+- `data/importar.json`: nombres en inglés y posición de los casilleros de las planillas 2014 y 2024. Se genera con `herramientas/importar.py`.
 - `js/aprende.js`: textos para aprender a dirigir y one-shots.
 - `js/hoja.js`: reglas, creación y hoja de personaje. `RPG.calc(p)` deduce todo de la ficha.
 - `js/sistemas.js`: datos de cada sistema. `js/wiki.js`: wiki y «Aprender». `js/avatar.js`: avatares.
@@ -22,13 +25,14 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - D&D sigue las reglas del manual 2024. Las reglas de la casa van aparte y apagadas.
 - De manuales que no son libres: solo nombres, números y resúmenes propios.
 - Los permisos viven en la base. Cada tabla nueva lleva RLS y su prueba en `pruebas/`.
-- No subir claves secretas ni datos de jugadores.
+- No subir claves secretas ni datos de jugadores. Tampoco las planillas oficiales: solo sus coordenadas.
 
 ## Antes de dar algo por terminado
 
-Correr `pruebas/cuenta.py` y `pruebas/mundo.py`, y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
+Correr `pruebas/cuenta.py`, `pruebas/mundo.py` y `pruebas/importar.py`, y mirar la pantalla a 390 px de ancho, en tema oscuro y claro.
 
 ## Pendiente
 
 - El gestor viejo sigue como artefacto de Claude, solo como respaldo: ya no se actualiza.
+- Importar: solo D&D. La letra manuscrita se lee en parte.
 - Entrar con Google, y emails propios para recuperar la contraseña.
