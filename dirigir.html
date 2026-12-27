@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css?v=20261227j">
-<link rel="stylesheet" href="hoja.css?v=20261227j">
+<link rel="stylesheet" href="mesa.css?v=20261227k">
+<link rel="stylesheet" href="hoja.css?v=20261227k">
 <style>.pilaE{margin:14px 0;padding:4px 16px;border:1px solid var(--cta-l,#f59b2d);border-radius:var(--radius-container)}.pilaE .li{cursor:default;flex-wrap:wrap;gap:10px}.pilaE .li>span{flex:1 1 180px}</style>
-<link rel="stylesheet" href="pixel.css?v=20261227j">
+<link rel="stylesheet" href="pixel.css?v=20261227k">
 </head>
 <body>
 <div class="franja" aria-hidden="true"></div>
@@ -24,20 +24,20 @@
 <nav id="tabs" aria-label="Principal"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/iconos.js?v=20261227j"></script>
-<script src="js/version.js?v=20261227j"></script>
-<script src="js/sistemas.js?v=20261227j"></script>
-<script src="js/avatar.js?v=20261227j"></script>
-<script src="js/hoja.js?v=20261227j"></script>
-<script src="js/aprende.js?v=20261227j"></script>
-<script src="js/emblemas.js?v=20261227j"></script>
-<script src="js/estandarte.js?v=20261227j"></script>
-<script src="js/lugares.js?v=20261227j"></script>
-<script src="js/eventos.js?v=20261227j"></script>
+<script src="js/iconos.js?v=20261227k"></script>
+<script src="js/version.js?v=20261227k"></script>
+<script src="js/sistemas.js?v=20261227k"></script>
+<script src="js/avatar.js?v=20261227k"></script>
+<script src="js/hoja.js?v=20261227k"></script>
+<script src="js/aprende.js?v=20261227k"></script>
+<script src="js/emblemas.js?v=20261227k"></script>
+<script src="js/estandarte.js?v=20261227k"></script>
+<script src="js/lugares.js?v=20261227k"></script>
+<script src="js/eventos.js?v=20261227k"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/mundos.js?v=20261227j"></script>
-<script src="js/avisos.js?v=20261227j"></script>
+<script src="js/mundos.js?v=20261227k"></script>
+<script src="js/avisos.js?v=20261227k"></script>
 <script>
 /* sin envolver: js/lugares.js y js/eventos.js usan estos mismos nombres */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -223,7 +223,7 @@ function ficha(id,peek){const e=ent(id);if(!e)return '<p>Esta ficha se borró.</
  const G=S.G.get(id)?.items||[];
  const head=`<div class="row" style="margin:12px 0 0"><button class="tag ${COL[e.status]||''}" data-a="status" data-id="${id}" aria-label="Cambiar estado: ${esc(e.status)}">${esc(e.status||'Sin estado')}</button>${(e.tags||[]).map(t=>`<button class="tag et" data-a="tag" data-n="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
  const acts=peek?`<div class="row" style="margin-top:18px"><a class="b" href="#${id}" data-a="goto" data-id="${id}">Abrir ficha</a><button class="b q" data-a="edit" data-id="${id}">Editar</button>${S.L?.sid&&(e.type==='pj'||e.type==='npc')?`<button class="b q" data-a="fight" data-id="${id}">Al combate</button>`:''}</div>`
- :`<div class="row" style="margin-top:18px">${e.type==='sesion'&&S.L?.sid!==id?`<button class="b go" data-a="play" data-id="${id}">${ic('vivo')}${e.status==='Jugada'?'Volver a jugar':'Jugar'}</button>`:''}<button class="b" data-a="edit" data-id="${id}">Editar</button>${conEst(e)?`<button class="b" data-a="estan" data-id="${id}">Estandarte</button>`:''}<button class="b q" data-a="dup" data-id="${id}">Duplicar</button>${S.L?.sid&&(e.type==='pj'||e.type==='npc')?`<button class="b q" data-a="fight" data-id="${id}">Al combate</button>`:''}<button class="b q neg" data-a="del" data-id="${id}">Borrar</button></div>`;
+ :`<div class="row" style="margin-top:18px">${e.type==='sesion'&&S.L?.sid!==id?`<button class="b go" data-a="play" data-id="${id}">${ic('vivo')}${e.status==='Jugada'?'Volver a jugar':'Jugar'}</button>`:''}<button class="b" data-a="edit" data-id="${id}">Editar</button>${conEst(e)?`<button class="b" data-a="estan" data-id="${id}">Estandarte</button>`:''}${btnCal(e)}<button class="b q" data-a="dup" data-id="${id}">Duplicar</button>${S.L?.sid&&(e.type==='pj'||e.type==='npc')?`<button class="b q" data-a="fight" data-id="${id}">Al combate</button>`:''}<button class="b q neg" data-a="del" data-id="${id}">Borrar</button></div>`;
  const L=[f.resumen?`<section><h2 style="margin-bottom:10px">Qué pasó</h2>${md(f.resumen)}</section>`:'',
  e.body?`<section>${e.type==='sesion'?`<h2 style="margin-bottom:10px">${d.body}</h2>`:''}${md(e.body)}</section>`:'',
  e.scenes?.length?`<section><h2 style="margin-bottom:10px">Escenas</h2>${e.scenes.map((s,i)=>`<div class="sc"><div style="padding:16px 18px 2px"><h3>${i+1}. ${esc(s.t)}</h3></div>${md(s.x)}</div>`).join('')}</section>`:'',
@@ -232,6 +232,12 @@ function ficha(id,peek){const e=ent(id);if(!e)return '<p>Esta ficha se borró.</
  const dl=(e.type==='pj'&&!peek?`<section class="hg quienj"><span><span class="lab">Jugador</span><b>${jugs(e).length?jugs(e).map(j=>`<a href="#${j.id}" data-a="open" data-id="${j.id}">${esc(j.name)}</a>`).join(', '):'Sin asociar'}</b></span><button class="b" data-a="asoc" data-id="${id}">${jugs(e).length?'Cambiar':'Asociar jugador'}</button></section>`:'')+(e.type==='pj'?fichaPJ(e,peek):e.type==='jugador'&&!peek?fichaJ(e):'')+(rows?`<dl class="dl">${rows}</dl>`:''),en=`<section><div class="row sp"><h2>Enlaces</h2>${peek?'':`<button class="b q" data-a="link" data-id="${id}">${ic('mas')}Enlazar</button>`}</div>${g.length?g.map(([k,l])=>`<p class="lab" style="margin:14px 0 8px">${T[k].many}</p><div class="chips">${l.map(x=>chip(x)).join('')}</div>`).join(''):'<p class="soft">Todavía no se conecta con nada.</p>'}</section>`;
  return `${peek?'':`<div class="top"><button class="x" data-a="back" aria-label="Volver">${ic('atras')}</button><a class="tag h-${e.type}" href="#modulo-${e.type}" style="text-decoration:none;background:var(--hb);color:var(--ht)">${d.many}</a></div>`}${esCara(e)?`<div class="fav"><button class="avb" data-a="avatar" data-id="${id}" aria-label="Cambiar el avatar de ${esc(e.name)}"><span class="cara">${RPG.avImg(avE(e),80)}${RPG.clIco(clE(e),32)}</span></button><div>`:conEst(e)?`<div class="fav fest">${peek?EST.img(estE(e),1):`<button class="avb" data-a="estan" data-id="${id}" aria-label="Diseñar el estandarte de ${esc(e.name)}">${EST.img(estE(e),2)}</button>`}<div>`:''}<h1 ${peek?'style="font-size:28px"':''}>${esc(e.name)}</h1>${head}${esCara(e)||conEst(e)?'</div></div>':''}${acts}<div class="fi ${peek||!L?'':'two'}">${peek?dl+L+en:`${L?`<div>${L}</div>`:''}<div>${dl}${en}</div>`}</div>`}
 const logRow=i=>`<div class="lg"><span class="mono">${hora(i.t)}</span><div>${i.k&&i.k!=='Nota'?`<span class="tag ${{'Decisión':'s','Pista':'f','Botín':'w'}[i.k]||''}">${esc(i.k)}</span>`:''}${inline(i.x)}</div>${''}</div>`;
+
+/* Caldero de ideas: un artefacto de Claude de quien dirige. Su link va en el mundo (games.caldero), así no queda en la web pública y el botón le aparece solo a esa persona.
+   El personaje viaja en el # del link y también en games.calderoPj, porque la app de Claude puede perder el #. */
+const CALD=()=>{const u=part().caldero||partidas().find(p=>p.caldero)?.caldero||'';return/^https:\/\/claude\.ai\/[\w\/-]+$/.test(u)?u:''};
+const histE=e=>!!(plain(e.body)||plain(e.h?.nota)||plain(e.f?.quiere)||plain(e.h?.quiere));
+const btnCal=e=>!CALD()||e.type!=='pj'?'':histE(e)?`<a class="b" href="${CALD()}#${esc(e.id)}" target="_blank" rel="noopener" data-a="caldero" data-id="${e.id}">${ic('evento')}Ideas con su historia</a>`:`<button class="b" data-a="calderoNo" data-id="${e.id}">${ic('evento')}Ideas con su historia</button>`;
 
 /* ---------- editor ---------- */
 /* especie: lista con miniatura. Se sigue guardando como texto, así valen las fichas viejas y las especies propias */
@@ -293,6 +299,7 @@ function vBuscar(){return `<h1>Buscar</h1><div class="fd" style="margin:20px 0 1
 function vIndice(){return `<h1>Índice</h1><section class="sec">${reg('ix',()=>`<div class="mods">${K.map(k=>`<a class="mod h-${k}" href="#modulo-${k}"><i class="chi e-${k}"></i><b>${T[k].many}</b><span class="mono">${all(k).length}</span></a>`).join('')}</div>`)}</section>
  <section class="sec"><h2>Tema</h2>${reg('th',()=>`<div class="seg" style="grid-template-columns:1fr 1fr;max-width:340px;margin:0">${[['gothic','Gothic'],['neutral','Neutral']].map(([k,l])=>`<button class="${document.documentElement.dataset.astryxTheme===k?'on':''}" aria-pressed="${document.documentElement.dataset.astryxTheme===k}" data-a="theme" data-t="${k}">${l}</button>`).join('')}</div>`)}<p class="soft" style="max-width:62ch">Los dos son temas oficiales de Astryx. Neutral sigue el modo claro u oscuro del dispositivo.</p></section>
  <section class="sec"><h2>Copia de seguridad</h2><p class="soft" style="max-width:62ch">Todo se guarda solo en tu cuenta y se ve igual en el celular y en la compu. <span class="sinc">${sincT()}</span> La copia baja un archivo con todos los mundos, sus fichas y registros. Restaurar suma o pisa las fichas del archivo y no borra las demás.</p><div class="row"><button class="b" data-a="export">Bajar copia</button><button class="b q" data-a="import">Restaurar copia</button><input id="imp" type="file" accept=".json,application/json" hidden></div></section>
+ ${CALD()?`<section class="sec"><h2>Caldero de ideas</h2><p class="soft" style="max-width:62ch">Saca plot hooks, misiones y lore de la historia de tus personajes, con tu Claude. También se abre desde la ficha de cada uno.</p><div class="row"><a class="b" href="${CALD()}" target="_blank" rel="noopener">Abrir el Caldero</a></div></section>`:''}
  <section class="sec"><h2>Versión</h2><p class="soft" style="max-width:62ch">Tenés la ${esc(GF_VERSION.v)}. Se actualiza sola cuando abrís la web o volvés a ella.</p><div class="row"><button class="b" data-a="actua">Buscar actualización</button></div></section>
  <section class="sec"><h2>Cómo se enlaza</h2><div class="txt"><ul><li>En cualquier texto escribí <b>[[</b> o <b>@</b> y elegí la ficha de la lista.</li><li>Si el nombre no existe, el enlace queda punteado: tocalo y elegís qué crear.</li><li>Cada ficha muestra también quién la menciona. Si le cambiás el nombre, los enlaces se corrigen solos.</li></ul></div></section>`}
 
@@ -403,6 +410,8 @@ const A={
  end2(){const id=S.L.sid;upd(id,e=>{e.f.resumen=$('#rs').value.trim();e.status='Jugada'});S.L=null;put(LP(),{sid:''});dlg.close();go(id);toast('Sesión guardada.')},
  pause(){const id=S.L.sid;upd(id,e=>{e.status='Planeada';e.f.resumen=$('#rs').value.trim()});S.L=null;put(LP(),{sid:''});dlg.close();go('mesa')},
  async export(){const o={v:2,fecha:today(),games:Object.fromEntries([...S.C].map(([k,g])=>[k,clean({...g})])),entries:Object.fromEntries([...S.E].map(([k,e])=>[k,clean(e)])),logs:Object.fromEntries(S.G)};const s=JSON.stringify(o,null,1);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download=`god-forge-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},
+ caldero(b){guardaP(S.c,g=>{g.calderoPj={id:b.dataset.id,t:Date.now()}});NB.subeYa()},
+ calderoNo(b){const e=ent(b.dataset.id);sheet('Falta su historia',`<p><b>${esc(e.name)}</b> todavía no tiene nada escrito. Contá de dónde viene, a quién le debe algo o qué busca, y el Caldero saca ideas de ahí.</p><div class="row" style="margin-top:18px"><button class="b go" data-a="edit" data-id="${e.id}">Escribir su historia</button><button class="b q" data-a="close">Ahora no</button></div>`)},
  async actua(){const r=await GF_VERSION.mirar();if(!r)toast(r===null?'No pude revisar. Fijate si tenés conexión.':'Ya tenés la última versión.')},
  import(){$('#imp').click()},ta(){tel.hidden=true;S.ta?.()}
 };
