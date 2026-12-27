@@ -271,6 +271,9 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Ficha que ya existía sin hoja:** el link lleva su id. La hoja vuelve a esa ficha y no se tocan el nombre, el estado ni las notas.
 
 
+- **Ingresar personaje:** está donde falta una hoja: la ficha, el armado, invitar, la Mesa y Nuevo personaje. Lista lo que enviaron desde su cuenta y debajo acepta un código. Desde una ficha, la hoja va a esa ficha.
+- **Ícono en el iPhone:** todo lo fijo arriba o abajo suma `env(safe-area-inset-*)`.
+
 ## Habilidades por origen
 
 - Un grupo (`.hg`) por origen, con etiqueta de color, cupo a la derecha y su propia lista.
