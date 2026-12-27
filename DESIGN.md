@@ -318,3 +318,4 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Partida nueva:** nombre y sistema en la misma pantalla; al crearla se abre con su link para invitar.
 - **Sin sesión** solo se ven la portada, Wiki, Hechizos y Aprender. Cualquier otra ruta muestra Iniciar sesión o Registrarse (`puerta()`) y, al entrar, sigue donde iba.
 - Las acciones se llaman siempre **Iniciar sesión** y **Registrarse**.
+- **Quién es un personaje:** nombre y, debajo, raza; después un renglón por clase con clase, subclase y nivel. En la hoja y las tarjetas sale de `RPG.quien(p)`; en listas de un renglón, de `RPG.linea(p)`.
