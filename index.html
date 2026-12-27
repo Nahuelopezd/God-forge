@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css?v=20261227a">
-<link rel="stylesheet" href="hoja.css?v=20261227a">
+<link rel="stylesheet" href="mesa.css?v=20261227b">
+<link rel="stylesheet" href="hoja.css?v=20261227b">
 <style>
 /* esta página no tiene barra lateral ni pestañas */
 .marcaj{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:52px;margin-bottom:var(--spacing-3);width:max-content}.marcaj span{font:var(--font-weight-normal) 26px/1 var(--font-family-display);letter-spacing:var(--display-track)}
@@ -28,21 +28,22 @@
 .ojo{position:relative;display:block}.ojo input{padding-right:52px}.ojo input::-ms-reveal{display:none}.ojo button{-webkit-tap-highlight-color:transparent;position:absolute;inset:0 0 0 auto;width:48px;min-height:44px;display:grid;place-items:center;border:0;background:none;color:var(--color-text-secondary);cursor:pointer;border-radius:var(--radius-element)}.ojo button:hover,.ojo button[aria-pressed=true]{color:var(--color-text-primary)}
 .imp{display:grid;gap:var(--spacing-5);max-width:640px}.imp h2{margin:0 0 12px}.imp .fg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.imp .seis{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}.imp .seis input{text-align:center}.imp .fd.rev input,.imp .fd.rev select{border-color:var(--cta-l,#f59b2d)}.imp .rv{color:var(--cta-l,#f59b2d);font-weight:var(--font-weight-medium)}[data-astryx-theme=neutral] .imp .rv{color:light-dark(#8a4b00,#f59b2d)}.imp .fd small{color:var(--color-text-secondary)}.imp textarea{min-height:120px}.imp .hojas img{width:100%;height:auto;display:block;margin-top:12px;border-radius:var(--radius-element)}.sube{position:relative;display:inline-grid;width:max-content;max-width:100%}.sube input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.sube:has(:focus-visible) .b{outline:2px solid var(--color-accent);outline-offset:2px}.barra{height:8px;border-radius:99px;background:var(--seg);overflow:hidden;max-width:420px}.barra i{display:block;height:100%;background:var(--cta-l,#f59b2d);transition:width .3s}.imp .chip.on.x2::after{content:' ×2'}
 </style>
+<link rel="stylesheet" href="pixel.css?v=20261227b">
 </head>
 <body>
 <main id="main" tabindex="-1"><div class="load" role="status"><img src="img/dios.png" width="80" height="96" alt=""><p class="lab">Abriendo tus personajes</p></div></main>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/iconos.js?v=20261227a"></script>
-<script src="js/sistemas.js?v=20261227a"></script>
-<script src="js/avatar.js?v=20261227a"></script>
-<script src="js/hoja.js?v=20261227a"></script>
-<script src="js/wiki.js?v=20261227a"></script>
-<script src="js/importar.js?v=20261227a"></script>
-<script src="js/avisos.js?v=20261227a"></script>
+<script src="js/iconos.js?v=20261227b"></script>
+<script src="js/sistemas.js?v=20261227b"></script>
+<script src="js/avatar.js?v=20261227b"></script>
+<script src="js/hoja.js?v=20261227b"></script>
+<script src="js/wiki.js?v=20261227b"></script>
+<script src="js/importar.js?v=20261227b"></script>
+<script src="js/avisos.js?v=20261227b"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/nube.js?v=20261227a"></script>
+<script src="js/nube.js?v=20261227b"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),{esc,ic}=RPG.u,main=$('#main'),dlg=$('#sheet'),tel=$('#toast'),copy=o=>JSON.parse(JSON.stringify(o));
@@ -95,7 +96,7 @@ const fila2=(h,t,x,g='')=>`<a class="li" href="${h.includes('.html')?h:'#'+h}"><
 const mesaV=()=>`${fila2('wiki','Wiki','Reglas, combate, clases y equipo de cada sistema')}${fila2('wiki-dnd5-hechizos','Hechizos','El libro de D&D, por escuela, clase y subclase')}${fila2('aprender','Aprendé a jugar','La idea, un ejemplo y una práctica corta de cada sistema')}`;
 const afuera=()=>`${portada('God Forge','Creá personajes y dirigí partidas de rol')}<div class="dentro"><div class="acc"><a class="b go xl" href="#iniciar-sesion">Iniciar sesión</a><a class="b xl" href="#registrarse">Registrarse</a></div><p class="soft" style="max-width:56ch;margin:16px 0 0">Con tu cuenta creás personajes, te sumás a partidas y dirigís las tuyas.</p><section class="sec"><h2>Para consultar sin cuenta</h2>${mesaV()}</section><div class="sec row"><button class="b q" data-a="tema">Cambiar tema</button></div></div>`;
 function inicio(){const l=lista();if(l.some(p=>p.sys==='dnd5'))lista5();const P=NUBE.partidas;if(!P)pedir('p',()=>NUBE.verPartidas());const j=(P||[]).filter(x=>!x.dirijo),d=(P||[]).filter(x=>x.dirijo),nom=NUBE.perfil?.nombre,pt=x=>fila2((x.dirijo?'dirigir.html#mundo-':'partida-')+x.id,esc(x.nombre),RPG.sis[x.sys].n+(x.dirijo?`, ${x.n} ${x.n===1?'jugador':'jugadores'}`:'')),es=!P?(fPart?`<p class="mal">${esc(fPart)}</p>`:ESP):'';
- const juego=`<section class="lado"><h2>Tus personajes</h2>${l.length?l.slice(0,3).map(p=>fila2((p.listo?'':'crear-')+p.id,esc(p.n||'Sin nombre'),p.listo?esc((p.sys==='dnd5'&&!RPG.D.ok?RPG.sis[p.sys].n:RPG.linea(p))||RPG.sis[p.sys].n):'Sin terminar')).join('')+(l.length>3?fila2('personajes',`Ver los ${l.length} personajes`,'Mis personajes'):''):'<p class="soft">Creá tu personaje y mandáselo a quien dirige.</p>'}${j.length?`<p class="lab" style="margin-top:12px">Mis partidas</p>${j.map(pt).join('')}`:''}<div class="row"><a class="b go" href="#nuevo">Crear personaje</a><a class="b" href="#partidas">Tengo un código</a></div></section>`;
+ const juego=`<section class="lado"><h2>Tus personajes</h2>${l.length?l.slice(0,3).map(p=>fila2((p.listo?'':'crear-')+p.id,esc(p.n||'Sin nombre'),p.listo?esc((p.sys==='dnd5'&&!RPG.D.ok?RPG.sis[p.sys].n:RPG.linea(p))||RPG.sis[p.sys].n):'Sin terminar')).join('')+(l.length>3?fila2('personajes',`Ver los ${l.length} personajes`,'Mis personajes'):''):'<p class="soft">Creá tu personaje y mandáselo a quien dirige.</p>'}${j.length?`<p class="lab" style="margin-top:12px">Mis partidas</p>${j.map(pt).join('')}`:''}<div class="row dos"><a class="b go" href="#nuevo">Crear personaje</a><a class="b" href="#partidas">Tengo un código</a></div></section>`;
  const dirijo=`<section class="lado"><h2>Tus mundos</h2>${es||(d.length?d.map(pt).join(''):'<p class="soft">Creá una partida, elegí el sistema e invitá a tu mesa con un link.</p>')}<div class="row"><a class="b go" href="#nueva-partida">Crear partida</a></div></section>`;
  return `${marca(0)}<h1 style="margin-bottom:20px">Hola${nom?', '+esc(nom):''}</h1>${aviso()}${pasar()}${AVISOS.porCorregir()}${P?AVISOS.proximas(P):''}<div class="lados">${d.length&&!l.length?dirijo+juego:juego+dirijo}</div><section class="sec"><h2>Para la mesa</h2>${mesaV()}</section>`}
 const invImp=(ref='')=>`<section class="sec"><h2>¿Ya tenés la hoja hecha?</h2><p class="soft" style="max-width:56ch">Subí tu personaje de D&D en PDF o foto y lo paso a God Forge.</p><div class="row"><a class="b" href="#importar${ref&&'-'+ref}">Importar PDF o foto</a></div></section>`;

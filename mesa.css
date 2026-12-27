@@ -180,9 +180,8 @@ dialog h1{font:var(--font-weight-semibold) var(--font-size-xl)/1.25 var(--font-f
 .a-mision{--tc:#d6a3b6}.a-mision .art{background-image:url(img/carta-mision.png)}
 .a-objeto{--tc:#a3c2b6}.a-objeto .art{background-image:url(img/carta-objeto.png)}
 .a-lore{--tc:#a3c2cf}.a-lore .art{background-image:url(img/carta-lore.png)}
-/* abierta desde el ícono del iPhone: una franja lisa detrás de la hora y la batería */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--color-background-body);z-index:8}
 /* jugadores */
 .jh,.hg.jh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}.hg.jug{display:grid;gap:10px;align-content:start}.jug .jh>a{font-size:20px;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;flex:1 1 90px;overflow-wrap:anywhere}.jug p{margin:0}.jug select{width:auto;min-width:132px}.jug .chip img,.jug .chip canvas{border-radius:4px}.jug .chip small{color:var(--color-text-secondary)}.jug.ina .jh>a{color:var(--color-text-secondary)}
 .jav{display:grid;gap:10px;margin-top:20px}.pjc{display:grid;grid-template-rows:1fr auto;gap:6px;align-content:start}.pjc>.b{justify-self:start}
 .hg.quienj{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:var(--spacing-4)}.quienj>span{display:grid;gap:2px}
+.jhs{display:flex;align-items:center;gap:4px;margin-inline-end:-8px}

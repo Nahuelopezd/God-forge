@@ -1,0 +1,70 @@
+/* Pixel art de la interfaz. Va último: cambia la forma de todo sin tocar mesa.css ni hoja.css.
+   Todo se arma con puntos de 2 px. --e4: esquina de dos escalones (tarjetas, campos, filtros). --e2: de uno (piezas chicas).
+   Las tarjetas toman el borde de --bc y el fondo de --bk: para resaltar una, se cambia --bc. */
+:root,:root[data-astryx-theme=neutral]{--radius-inner:0px;--radius-element:0px;--radius-container:0px;--radius-page:0px;--radius-badge:0px;--radius-full:0px;--radius-chat:0px;
+--e4:polygon(0px 4px,2px 4px,2px 2px,4px 2px,4px 0px,calc(100% - 4px) 0px,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,calc(100% - 0px) 4px,calc(100% - 0px) calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) calc(100% - 0px),4px calc(100% - 0px),4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0px calc(100% - 4px));
+--e2:polygon(0px 2px,2px 2px,2px 0px,calc(100% - 2px) 0px,calc(100% - 2px) 2px,calc(100% - 0px) 2px,calc(100% - 0px) calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) calc(100% - 0px),2px calc(100% - 0px),2px calc(100% - 2px),0px calc(100% - 2px))}
+
+/* ---------- botones ----------
+   Marco en 9 partes: img/btn-*.png, de herramientas/botones.py. En el celular el adorno es 2 px más chico (-m). Los -s no llevan adorno.
+   Rojo: lo principal. Gris: lo demás. Peligro: borra algo. .b.q queda sin marco. Rojo y gris miden siempre lo mismo. */
+.b{--m:url(img/btn-gris.png);--mc:88;--mw:22px;min-height:44px;border:2px solid transparent;border-radius:0;background:none;color:#f1ece2;padding-inline:16px;font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);border-image:var(--m) var(--mc) fill/var(--mw) stretch}
+.b.xl{min-height:44px;padding-inline:16px;font-size:var(--font-size-base)}
+.b:not(.q){text-shadow:0 2px 0 #0009}
+.b.go,#side .b[data-a=new]{--m:url(img/btn-rojo.png);background:none;color:#fff}
+.b.del{--m:url(img/btn-peligro.png);background:none;color:#ffb9bf}
+@media(max-width:600px){.b{--m:url(img/btn-gris-m.png);--mc:80;--mw:20px}.b.go{--m:url(img/btn-rojo-m.png)}.b.del{--m:url(img/btn-peligro-m.png)}}
+.b.q{border-image:none;padding-inline:var(--spacing-3);font-weight:var(--font-weight-medium);color:var(--color-text-primary)}.b.q.neg{color:var(--color-text-error)}
+.b:hover,.b.go:hover{background-image:none}@media(hover:hover){.b:not(.q):hover{filter:brightness(1.18)}.b.q:hover{background:var(--color-overlay-hover)}}
+.b:active{transform:translateY(2px);background-image:none}.b:not(.q):active{filter:brightness(.88)}.b.q:active{background:var(--color-overlay-pressed)}
+.b.env{box-shadow:none}
+.car2 .b,.dice .b,.lh .b,.pan .row.sp .b,#toast .b,.b.ch{--m:url(img/btn-gris-s.png);--mc:32;--mw:8px;padding-inline:10px}.lh .b.go,.pan .row.sp .b.go,.b.ch.go{--m:url(img/btn-rojo-s.png)}
+#tabs .plus svg{border:2px solid transparent;background:none;color:#fff;border-image:url(img/btn-rojo-s.png) 32 fill/8px stretch}
+/* un principal junto a un secundario: mismo ancho. .dos: textos cortos, van de a dos en el celular */
+@media(min-width:601px){.row:not(.sp):has(>.b.go)>.b:not(.q){min-width:176px}}
+@media(max-width:600px){.row:not(.sp):has(>.b.go):has(>.b:not(.go):not(.q)){display:grid;grid-template-columns:minmax(0,max-content);justify-content:start;gap:10px}.row:not(.sp):has(>.b.go):has(>.b:not(.go):not(.q))>.b:not(.q){width:100%;white-space:normal}.row:not(.sp):has(>.b.go):has(>.b:not(.go):not(.q))>.b.q{justify-self:start;grid-column:1/-1}
+.row.dos:has(>.b.go):has(>.b:not(.go):not(.q)){grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;width:100%}.row.dos>.b:not(.q){padding-inline:8px}}
+
+form.cta .b.go,form.cta+.row>.b:not(.q){min-width:176px}
+
+/* ---------- tarjetas ---------- */
+.card,.dl,.sec1,.esc,.sc,.co,.empty,.dat,.vida,.car2,.cap,.ops,.mini,.pc,.ens,.clt,.bos>div,.apt,.mcb,.bolsa,.hg,.we,.wdia p,.gi,.lado,.sisl,.pilaE>.li,.pers li{--bc:var(--color-border);--bk:var(--color-background-card);
+--esq:linear-gradient(var(--bc) 0 0) 0 0/2px 2px no-repeat,linear-gradient(var(--bc) 0 0) 0 100%/2px 2px no-repeat,linear-gradient(var(--bc) 0 0) 100% 0/2px 2px no-repeat,linear-gradient(var(--bc) 0 0) 100% 100%/2px 2px no-repeat;
+border:2px solid var(--bc);background:var(--esq),var(--bk);clip-path:var(--e4)}
+.sec1,.empty,.we,.gi,.pc.nuevo{--bk:transparent}.empty,.pc.nuevo{border-style:dashed;--bc:var(--color-border-emphasized)}
+.vida:hover,.pc.on{--bc:var(--color-border-emphasized)}@media(hover:hover){.ops:hover:not(:disabled),.clt:hover{--bc:var(--color-border-emphasized)}}
+.ops.on,.ops.on:hover,.clt.on,.clt.on:hover,.sisl:has(:checked){--bc:var(--color-accent);box-shadow:none}
+.co.act{--bc:var(--color-accent);--bk:var(--color-accent)}
+.rsp .ops.bien{--bc:var(--color-success);box-shadow:none}.rsp .ops.mal{--bc:var(--color-error)}.rsp .ops.casi{--bc:var(--color-warning)}
+.car2.sube,.bos>div.sube,.ops.prin{--bc:var(--cta);box-shadow:none}.falta,.agn .cita,.corr,.pilaE>.li{--bc:var(--cta-l,#f59b2d)}.bolsa.mal{--bc:var(--color-text-error)}
+.we:hover{--bc:var(--ec)}.we.on{--bc:var(--ec);--bk:var(--ec)}
+dialog:has(.cartah[class*=es-]) .dl{--bc:color-mix(in srgb,var(--ec) 55%,transparent);--bk:color-mix(in srgb,var(--ec) 7%,var(--color-background-card))}
+.hero,.ban{border:0;clip-path:var(--e4)}.hero.otra>i{-webkit-mask-image:linear-gradient(#000 40%,#0003 82%,#0000);mask-image:linear-gradient(#000 40%,#0003 82%,#0000)}.mejora,.cldet,.mod,.bar,#toast,.txt blockquote,.li[aria-pressed=true]{clip-path:var(--e4)}.crea .bar{clip-path:none}
+
+/* ---------- campos ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{--bc:var(--color-border-control);--bk:var(--color-background-surface);
+--esq:linear-gradient(var(--bc) 0 0) 0 0/2px 2px no-repeat,linear-gradient(var(--bc) 0 0) 0 100%/2px 2px no-repeat,linear-gradient(var(--bc) 0 0) 100% 0/2px 2px no-repeat,linear-gradient(var(--bc) 0 0) 100% 100%/2px 2px no-repeat;
+border:2px solid var(--bc);background:var(--esq),var(--bk);clip-path:var(--e4)}
+.imp .fd.rev :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){--bc:var(--cta-l,#f59b2d)}:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.x#x):focus{/* .x#x: solo sube la prioridad */--bc:var(--color-accent);box-shadow:none}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a0a8' shape-rendering='crispEdges'%3E%3Cpath d='M7 9h2v2H7zm2 2h2v2H9zm2 2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2z'/%3E%3C/svg%3E") right 8px center/24px 24px no-repeat,var(--esq),var(--bk)}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0;border:2px solid var(--color-border-control);background:var(--color-background-surface);clip-path:var(--e2)}
+input[type=checkbox]:checked,input[type=radio]:checked{border-color:#a53c43;background:#8a2a33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff' shape-rendering='crispEdges'%3E%3Cpath d='M18 6h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2-2h2v2H8zm-2-2h2v2H6z'/%3E%3C/svg%3E") center/18px 18px no-repeat}
+
+/* ---------- filtros, pestañas y piezas chicas ---------- */
+.chip,.seg,.navj{clip-path:var(--e4)}.chip.fija{border:2px solid var(--color-border-emphasized,var(--color-border));clip-path:var(--e2)}
+.seg button,.navj a,.seg a,.tag,.x,.ico:not(.pav),.ck,.con,.co .hp,.pip::before,.cnt,.nivs div,.avi.nu::before,.av,.ei,.sw{border-radius:0!important;clip-path:var(--e2)}
+.bol .pip::before,.guia li::before{border-radius:0;clip-path:var(--e4)}.pip::before{box-shadow:inset 0 0 0 2px var(--color-border-control)}
+.avb,.gi img,.car,.pb button::before,.barra,.mt,.mt i,.jug .chip img{border-radius:0}.ck{border-width:2px}#tabs .on svg{border-radius:0}
+.ico.pav .av{clip-path:none}
+.sw{border-color:var(--color-border-control);box-shadow:none}.sw.on{border:4px solid var(--color-accent);box-shadow:none}
+.tag.et{box-shadow:none;border:2px solid var(--color-border-emphasized,var(--color-border))}
+
+/* ---------- hojas que suben desde abajo ---------- */
+dialog{--f:var(--color-background-popover);box-shadow:0 -4px 0 -2px var(--f),0 -8px 0 -4px var(--f)}dialog::before{border-radius:0}
+@media(min-width:700px){dialog{box-shadow:0 -4px 0 -2px var(--f),0 -8px 0 -4px var(--f),0 4px 0 -2px var(--f),0 8px 0 -4px var(--f)}}
+dialog:has(.cartah[class*=es-]){--f:var(--ec)}
+
+/* lo recortado lleva el foco por dentro */
+:is(.card,.dl,.sec1,.esc,.sc,.co,.empty,.dat,.vida,.car2,.cap,.ops,.mini,.pc,.ens,.clt,.bos>div,.apt,.mcb,.bolsa,.hg,.we,.wdia p,.gi,.lado,.sisl,.pilaE>.li,.pers li,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.chip,.seg button,.navj a,.tag,.x,.mod,.li[aria-pressed=true]):focus-visible{outline-offset:-4px}
+/* zona de la hora en el iPhone. Los iOS nuevos no informan su altura, pero la pintan del color de lo que esté fijo arriba: por eso siempre hay una franja */
+@media(display-mode:standalone){body::before{content:"";position:fixed;inset:0 0 auto;height:max(env(safe-area-inset-top),12px);background:var(--color-background-body);z-index:8;pointer-events:none}.seg.pin{top:calc(12px + env(safe-area-inset-top))}}

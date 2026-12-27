@@ -19,6 +19,7 @@ Sitio estático en JavaScript sin compilación. Se sirve tal cual desde GitHub P
 - `js/hoja.js`: reglas, creación y hoja de personaje. `RPG.calc(p)` deduce todo de la ficha.
 - `js/sistemas.js`: datos de cada sistema. `js/wiki.js`: wiki y «Aprender». `js/avatar.js`: avatares.
 - `data/`: reglas y hechizos. `supabase/migrations/`: tablas y permisos.
+- `pixel.css`: la forma pixel art de botones, tarjetas, campos y filtros. Carga después de los demás estilos.
 - `DESIGN.md`: sistema visual. Leerlo antes de tocar la interfaz.
 
 ## Reglas que no se rompen
@@ -46,3 +47,4 @@ Correr `pruebas/cuenta.py`, `pruebas/mundo.py`, `pruebas/importar.py`, `pruebas/
 ## Puntos de recuperación
 
 - Rama `respaldo-antes-pixel`: la web completa antes de los botones e íconos pixel art (27/12/2026).
+- Rama `respaldo-antes-tarjetas`: con botones e íconos pixel art, antes de tarjetas, campos y filtros (27/12/2026).

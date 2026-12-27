@@ -60,5 +60,6 @@ window.GF_DB={get estado(){return estado},get yo(){return u},get sb(){return sb}
  async envios(id){const e=await q(sb.from('envios').select('*').eq('partida',id).order('enviado',{ascending:false})),ids=[...new Set(e.map(x=>x.dueno))],pf=ids.length?await q(sb.from('perfiles').select('id,nombre').in('id',ids)):[];return e.map(x=>({...x,de:pf.find(y=>y.id===x.dueno)?.nombre||''}))},
  /* cuentas que se sumaron a la partida */
  async miembros(id){const m=await q(sb.from('miembros').select('usuario,desde').eq('partida',id)),pf=m.length?await q(sb.from('perfiles').select('id,nombre').in('id',m.map(x=>x.usuario))):[];return m.map(x=>({...x,nombre:pf.find(y=>y.id===x.usuario)?.nombre||''}))},
+ async sacar(id,uid){await q(sb.from('miembros').delete().eq('partida',id).eq('usuario',uid))},
  async marcar(e,s){await q(sb.rpc('marcar_envio',{p_partida:e.partida,p_dueno:e.dueno,p_pj:e.pj,p_estado:s}))}};
 }

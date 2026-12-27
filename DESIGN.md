@@ -79,7 +79,7 @@ Escala de Gothic: 13, 16, 20, 25, 31, 39, 49 y 61 px.
 ## Medidas
 
 - Espaciado: base de 4 px (`--spacing-1` = 4, `--spacing-2` = 8, `--spacing-3` = 12, `--spacing-4` = 16).
-- Radios en Gothic: 4 (tokens), 8 (botones y campos), 12 (tarjetas), 24 (hojas). Neutral trae los suyos.
+- Sin radios: `pixel.css` los pone en 0 y dibuja las esquinas en escalones de 2 px, en los dos temas.
 - Altura de controles: 28, 32 y 36 px con mouse. Con pantalla táctil suben a 36, 44 y 44 px.
 - Movimiento: 150 ms para respuesta, 350 ms para hojas, curva `cubic-bezier(.24,1,.4,1)`. Se apaga con `prefers-reduced-motion`.
 
@@ -248,6 +248,9 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 ## Botones y avisos
 
 - **Botones pixel art:** marco de 9 partes con contorno de esquina escalonada, filete dorado y adorno en las esquinas (`img/btn-*.png`, de `herramientas/botones.py`). 1 punto del dibujo mide 2 px. Los chicos (`.b.ch`, características, dados, En vivo) usan el marco sin adorno.
+- **Tamaño de botones:** rojo y gris miden siempre lo mismo (44 px de alto). Si van juntos en una `.row`, también comparten el ancho: `.row.dos` los pone de a dos en el celular (textos cortos); si no, uno debajo del otro. En el celular el adorno dorado es 2 px más chico (`btn-*-m.png`).
+- **Tarjetas, campos y filtros:** todo en `pixel.css`, que carga último. Borde de 2 px de bajo contraste, sin dorado: el dorado es solo de los botones. `--e4` recorta con dos escalones (tarjetas, campos, filtros) y `--e2` con uno (piezas chicas). El color del borde es `--bc` y el fondo `--bk`; para resaltar una tarjeta se cambia `--bc`, no `border-color`. Una tarjeta nueva se suma a la lista de selectores de ese archivo.
+- **Recortes:** lo recortado no puede tener nada que sobresalga (contadores, icono de clase sobre el avatar) y lleva el foco por dentro. Las hojas (`dialog`) no se recortan: sus escalones son sombras.
 - **Principal** (`.b.go`): rojo `#8a2a33` con texto blanco, en los dos temas. Uno por pantalla o por bloque. **Secundario** (`.b`): gris oscuro `#343a42`. **Terciario** (`.b.q`): solo texto. **Borrar** (`.b.del`): fondo negro con filete rojo, para que no se confunda con el principal.
 - **Íconos:** pixelarticons (MIT), en `js/iconos.js`. Van a 24 px, o a 20 px en chips, para que los puntos caigan justos. Se agrega uno en `herramientas/iconos.mjs` y se corre `npm run iconos`. El dado es propio.
 - **Texto naranja** (`--cta-l`): `#f59a2e` sobre oscuro, `#a34d00` sobre claro. Marca la característica que usan los hechizos.
@@ -274,7 +277,7 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 
 
 - **Ingresar personaje:** está donde falta una hoja: la ficha, el armado, invitar, la Mesa y Nuevo personaje. Lista lo que enviaron desde su cuenta y debajo acepta un código. Desde una ficha, la hoja va a esa ficha.
-- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. Personajes agrupa por jugador: el nombre del jugador es el título, primero los activos, y al final «Sin jugador». El botón debajo de cada tarjeta lo asocia o lo cambia.
+- **Jugadores:** cada tarjeta tiene el estado en un selector (Activo, Ocasional, Invitado, Inactivo) y sus personajes. Un jugador se crea solo al sumar un personaje; se lo reconoce por su cuenta (`cta`) y después por el nombre. Personajes agrupa por jugador: el nombre del jugador es el título, primero los activos, y al final «Sin jugador». El botón debajo de cada tarjeta lo asocia o lo cambia. El tacho elimina al jugador: sus personajes quedan sin jugador, y si tiene cuenta se ofrece sacarla de la partida. Se puede deshacer.
 - **Ícono en el iPhone:** todo lo fijo arriba o abajo suma `env(safe-area-inset-*)`.
 
 ## Habilidades por origen
