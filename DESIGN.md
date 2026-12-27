@@ -326,3 +326,4 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - Cada aviso: título en negrita, detalle y hace cuánto. Punto naranja en los nuevos.
 - Las fechas se guardan en UTC y se muestran en el horario de quien mira, con «hoy» y «mañana». En un mensaje para copiar va siempre la fecha completa.
 - Un personaje que llegó y no se sumó es de solo lectura (`RPG.previa`): sus hechizos se abren encima (`RPG.verEncima`), sin botones que cambien nada, y «Para revisar» lista lo que falta.
+- «Enviar a revisar por el jugador» abre los errores encontrados, ya marcados, y un campo libre. El jugador ve el detalle en un cartel de borde naranja con «Corregir» y «Volver a enviar».

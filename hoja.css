@@ -144,3 +144,5 @@ dialog:focus{outline:0}
 #avi .cta{display:grid;gap:18px;max-width:none}#avi fieldset{border:0;margin:0;padding:0;min-width:0}#avi legend{padding:0;margin-bottom:8px}#avi .mal{margin:0;color:var(--color-text-error)}#avi .mal:empty{display:none}#avi input:not([type=checkbox]),#avi textarea{width:100%}#avi input[type=datetime-local]{width:100%;min-width:0;-webkit-appearance:none;appearance:none}#avi textarea{min-height:110px}
 /* personaje de solo lectura */
 .previa{display:grid;gap:14px}.previa button:not([data-h=ver]){pointer-events:none}#hzd{z-index:2}
+/* correcciones */
+.corr{display:grid;gap:12px;border-color:var(--cta-l,#f59b2d);margin-bottom:20px}.corr h3,.corr p{margin:0}.ren{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--color-border)}.ren input{flex:none;margin-top:3px}
