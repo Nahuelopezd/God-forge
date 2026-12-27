@@ -49,7 +49,7 @@ async function bajar(){const mias=await q(sb.from('partidas').select('id,nombre,
  for(const r in F){const p=P.some(y=>y.id===F[r].p);if(!p||(!hay.has(r)&&!D[r])){delete F[r];if(!p)delete D[r];toco.add(r.split('/')[0])}}
  salvar();if(!visto){visto=true;emite(['games','entries','logs','state'])}else emite(toco)}
 const refresca=()=>fila(async()=>{try{await bajar()}catch(e){if(red(e))pon('pendiente')}if(Object.keys(D).length)await subir()});
-window.GF_DB={get estado(){return estado},get yo(){return u},partida:id=>P.find(p=>p.id===id),
+window.GF_DB={get estado(){return estado},get yo(){return u},get sb(){return sb},partida:id=>P.find(p=>p.id===id),
  async abrir(f){avisar=f;sb=window.supabase.createClient(C.url,C.key);const{data}=await sb.auth.getSession();u=data.session?.user;if(!u)return null;
   sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'||(s&&s.user.id!==u.id))location.replace('./')});
   K='gf-mundos-'+u.id;KD='gf-mundos-dirty-'+u.id;const c=ls(K,null);D=ls(KD,{});if(c){P=c.P||[];F=c.F||{};visto=true}

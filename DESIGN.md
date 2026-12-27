@@ -319,3 +319,10 @@ Los banners y las cartas viven como archivos en `img/` (`banner-<tipo>.png`, `ca
 - **Sin sesión** solo se ven la portada, Wiki, Hechizos y Aprender. Cualquier otra ruta muestra Iniciar sesión o Registrarse (`puerta()`) y, al entrar, sigue donde iba.
 - Las acciones se llaman siempre **Iniciar sesión** y **Registrarse**.
 - **Quién es un personaje:** nombre y, debajo, raza; después un renglón por clase con clase, subclase y nivel. En la hoja y las tarjetas sale de `RPG.quien(p)`; en listas de un renglón, de `RPG.linea(p)`.
+
+## Avisos
+
+- La campana va arriba a la derecha, al lado del nombre. El número naranja cuenta lo que falta leer y desaparece al abrir el panel.
+- Cada aviso: título en negrita, detalle y hace cuánto. Punto naranja en los nuevos.
+- Las fechas se guardan en UTC y se muestran en el horario de quien mira, con «hoy» y «mañana». En un mensaje para copiar va siempre la fecha completa.
+- Un personaje que llegó y no se sumó es de solo lectura (`RPG.previa`): sus hechizos se abren encima (`RPG.verEncima`), sin botones que cambien nada, y «Para revisar» lista lo que falta.

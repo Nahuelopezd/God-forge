@@ -3,7 +3,7 @@
 {
 const C=window.GF_CONFIG,ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let sb=null,u=null,perfil=null,avisar=()=>{},ap=null,t=null,sinc='';
-const N=window.NUBE={get yo(){return u},get perfil(){return perfil},get listo(){return N.ini},get estado(){return sinc},ini:false,partidas:null,envios:{},
+const N=window.NUBE={get yo(){return u},get perfil(){return perfil},get sb(){return sb},get listo(){return N.ini},get estado(){return sinc},ini:false,partidas:null,envios:{},
 /* H: {leer, poner(id,p), sacar(id)} para tocar los personajes del navegador */
 async arrancar(H,f){ap=H;avisar=f;if(!C?.url||!window.supabase){N.ini=true;return avisar()}
  sb=window.supabase.createClient(C.url,C.key);sb.auth.onAuthStateChange((ev,s)=>{const n=s?.user||null,cambio=n?.id!==u?.id;u=n;if(ev==='PASSWORD_RECOVERY')N.clave=true;if(cambio||!N.ini){N.ini=true;N.partidas=null;N.envios={};perfil=null;if(u)setTimeout(()=>entrar(),0);avisar()}});
