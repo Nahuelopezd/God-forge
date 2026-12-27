@@ -12,30 +12,32 @@
 <meta name="theme-color" content="#0f1214">
 <script>try{if(localStorage.getItem("astryx-theme")==="neutral")document.documentElement.dataset.astryxTheme="neutral"}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Manufacturing+Consent&family=Fustat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="mesa.css?v=20261227i">
-<link rel="stylesheet" href="hoja.css?v=20261227i">
+<link rel="stylesheet" href="mesa.css?v=20261227j">
+<link rel="stylesheet" href="hoja.css?v=20261227j">
 <style>.pilaE{margin:14px 0;padding:4px 16px;border:1px solid var(--cta-l,#f59b2d);border-radius:var(--radius-container)}.pilaE .li{cursor:default;flex-wrap:wrap;gap:10px}.pilaE .li>span{flex:1 1 180px}</style>
-<link rel="stylesheet" href="pixel.css?v=20261227i">
+<link rel="stylesheet" href="pixel.css?v=20261227j">
 </head>
 <body>
+<div class="franja" aria-hidden="true"></div>
 <nav id="side" aria-label="Módulos"></nav>
 <main id="main" tabindex="-1"><div class="load" role="status"><i></i><img src="img/dios.png" width="80" height="96" alt=""><p class="lab">Abriendo God Forge</p></div></main>
 <nav id="tabs" aria-label="Principal"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="js/iconos.js?v=20261227i"></script>
-<script src="js/sistemas.js?v=20261227i"></script>
-<script src="js/avatar.js?v=20261227i"></script>
-<script src="js/hoja.js?v=20261227i"></script>
-<script src="js/aprende.js?v=20261227i"></script>
-<script src="js/emblemas.js?v=20261227i"></script>
-<script src="js/estandarte.js?v=20261227i"></script>
-<script src="js/lugares.js?v=20261227i"></script>
-<script src="js/eventos.js?v=20261227i"></script>
+<script src="js/iconos.js?v=20261227j"></script>
+<script src="js/version.js?v=20261227j"></script>
+<script src="js/sistemas.js?v=20261227j"></script>
+<script src="js/avatar.js?v=20261227j"></script>
+<script src="js/hoja.js?v=20261227j"></script>
+<script src="js/aprende.js?v=20261227j"></script>
+<script src="js/emblemas.js?v=20261227j"></script>
+<script src="js/estandarte.js?v=20261227j"></script>
+<script src="js/lugares.js?v=20261227j"></script>
+<script src="js/eventos.js?v=20261227j"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
-<script src="js/mundos.js?v=20261227i"></script>
-<script src="js/avisos.js?v=20261227i"></script>
+<script src="js/mundos.js?v=20261227j"></script>
+<script src="js/avisos.js?v=20261227j"></script>
 <script>
 /* sin envolver: js/lugares.js y js/eventos.js usan estos mismos nombres */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -291,6 +293,7 @@ function vBuscar(){return `<h1>Buscar</h1><div class="fd" style="margin:20px 0 1
 function vIndice(){return `<h1>Índice</h1><section class="sec">${reg('ix',()=>`<div class="mods">${K.map(k=>`<a class="mod h-${k}" href="#modulo-${k}"><i class="chi e-${k}"></i><b>${T[k].many}</b><span class="mono">${all(k).length}</span></a>`).join('')}</div>`)}</section>
  <section class="sec"><h2>Tema</h2>${reg('th',()=>`<div class="seg" style="grid-template-columns:1fr 1fr;max-width:340px;margin:0">${[['gothic','Gothic'],['neutral','Neutral']].map(([k,l])=>`<button class="${document.documentElement.dataset.astryxTheme===k?'on':''}" aria-pressed="${document.documentElement.dataset.astryxTheme===k}" data-a="theme" data-t="${k}">${l}</button>`).join('')}</div>`)}<p class="soft" style="max-width:62ch">Los dos son temas oficiales de Astryx. Neutral sigue el modo claro u oscuro del dispositivo.</p></section>
  <section class="sec"><h2>Copia de seguridad</h2><p class="soft" style="max-width:62ch">Todo se guarda solo en tu cuenta y se ve igual en el celular y en la compu. <span class="sinc">${sincT()}</span> La copia baja un archivo con todos los mundos, sus fichas y registros. Restaurar suma o pisa las fichas del archivo y no borra las demás.</p><div class="row"><button class="b" data-a="export">Bajar copia</button><button class="b q" data-a="import">Restaurar copia</button><input id="imp" type="file" accept=".json,application/json" hidden></div></section>
+ <section class="sec"><h2>Versión</h2><p class="soft" style="max-width:62ch">Tenés la ${esc(GF_VERSION.v)}. Se actualiza sola cuando abrís la web o volvés a ella.</p><div class="row"><button class="b" data-a="actua">Buscar actualización</button></div></section>
  <section class="sec"><h2>Cómo se enlaza</h2><div class="txt"><ul><li>En cualquier texto escribí <b>[[</b> o <b>@</b> y elegí la ficha de la lista.</li><li>Si el nombre no existe, el enlace queda punteado: tocalo y elegís qué crear.</li><li>Cada ficha muestra también quién la menciona. Si le cambiás el nombre, los enlaces se corrigen solos.</li></ul></div></section>`}
 
 /* ---------- en vivo ---------- */
@@ -319,7 +322,7 @@ function fight(id){const e=ent(id);if((S.L.cs||[]).some(c=>c.ref===id)){toast(`$
 /* ---------- hojas ---------- */
 function sheet(t,h){document.body.append(tel);dlg.innerHTML=`<div class="st"><h2>${t}</h2><button class="x" data-a="close" aria-label="Cerrar">${ic('cerrar')}</button></div>${h}`;fill(dlg);if(!dlg.open){dlg.tabIndex=-1;dlg.showModal();if(document.activeElement?.matches('.st .x'))dlg.focus()}dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-function picker(o){S.pk=o;S.pq='';sheet(o.t,`${o.pre||''}<input id="pq" type="search" placeholder="Buscar" aria-label="Buscar ficha" autocomplete="off">`+reg('pk',()=>{const s=new Set(o.sel());const l=find(S.pq,o.types,o.fil?500:30).filter(e=>e.id!==o.self&&(!o.fil||o.fil(e))).slice(0,o.fil?60:30);return `<div class="res">${l.map(e=>`<button type="button" class="li" data-a="pk" data-id="${e.id}" aria-pressed="${s.has(e.id)}"><span class="ico h-${e.type}">${s.has(e.id)?ic('ok'):`<i class="chi e-${e.type}"></i>`}</span><span><b>${esc(e.name)}</b><small>${esc(sub(e))}</small></span></button>`).join('')}</div>${S.pq.trim()&&!byName(S.pq)?`<div class="chips" style="margin-top:12px">${(o.types||K).map(k=>`<button type="button" class="chip" data-a="pknew" data-t="${k}">${ic('mas')}${nueva(k)}: ${esc(S.pq)}</button>`).join('')}</div>`:''}`}));if(!o.pre)setTimeout(()=>$('#pq')?.focus(),60)}
+function picker(o){S.pk=o;S.pq='';sheet(o.t,`${o.pre||''}<input id="pq" type="search" placeholder="Buscar" aria-label="Buscar ficha" autocomplete="off">`+reg('pk',()=>{const s=new Set(o.sel());const l=find(S.pq,o.types,o.fil?500:30).filter(e=>e.id!==o.self&&(!o.fil||o.fil(e))).slice(0,o.fil?60:30);return `<div class="res">${l.map(e=>`<button type="button" class="li" data-a="pk" data-id="${e.id}" aria-pressed="${s.has(e.id)}">${s.has(e.id)?`<span class="ico h-${e.type}">${ic('ok')}</span>`:ico(e)}<span><b>${esc(e.name)}</b><small>${esc(sub(e))}</small></span></button>`).join('')}</div>${S.pq.trim()&&!byName(S.pq)?`<div class="chips" style="margin-top:12px">${(o.types||K).map(k=>`<button type="button" class="chip" data-a="pknew" data-t="${k}">${ic('mas')}${nueva(k)}: ${esc(S.pq)}</button>`).join('')}</div>`:''}`}));if(!o.pre)setTimeout(()=>$('#pq')?.focus(),60)}
 const peek=id=>{sheet(T[ent(id).type].one,reg('peek',()=>ficha(id,1)))};
 const tel=$('#toast');
 function toast(t,a){const el=tel;el.innerHTML=`<span>${esc(t)}</span>${a?`<button class="b" data-a="ta">${a[0]}</button>`:''}`;S.ta=a?.[1];el.hidden=false;(dlg.open?dlg:document.body).append(el);clearTimeout(S.tt);S.tt=setTimeout(()=>el.hidden=true,a?9000:3200)}
@@ -400,6 +403,7 @@ const A={
  end2(){const id=S.L.sid;upd(id,e=>{e.f.resumen=$('#rs').value.trim();e.status='Jugada'});S.L=null;put(LP(),{sid:''});dlg.close();go(id);toast('Sesión guardada.')},
  pause(){const id=S.L.sid;upd(id,e=>{e.status='Planeada';e.f.resumen=$('#rs').value.trim()});S.L=null;put(LP(),{sid:''});dlg.close();go('mesa')},
  async export(){const o={v:2,fecha:today(),games:Object.fromEntries([...S.C].map(([k,g])=>[k,clean({...g})])),entries:Object.fromEntries([...S.E].map(([k,e])=>[k,clean(e)])),logs:Object.fromEntries(S.G)};const s=JSON.stringify(o,null,1);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download=`god-forge-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},
+ async actua(){const r=await GF_VERSION.mirar();if(!r)toast(r===null?'No pude revisar. Fijate si tenés conexión.':'Ya tenés la última versión.')},
  import(){$('#imp').click()},ta(){tel.hidden=true;S.ta?.()}
 };
 function amt(b,fn){const n=Math.abs(parseInt($('#amt').value));if(!n)return $('#amt').focus();const c=S.L.cs.find(x=>x.id===b.dataset.id);if(!c.max&&b.dataset.a!=='setmax')return toast('Primero fijá los PG máximos.');fn(c,n);$('#amt').value='';aHoja(c);saveL()}

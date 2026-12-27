@@ -67,5 +67,10 @@ dialog:has(.cartah[class*=es-]){--f:var(--ec)}
 
 /* lo recortado lleva el foco por dentro */
 :is(.card,.dl,.sec1,.esc,.sc,.co,.empty,.dat,.vida,.car2,.cap,.ops,.mini,.pc,.ens,.clt,.bos>div,.apt,.mcb,.bolsa,.hg,.we,.wdia p,.gi,.lado,.sisl,.pilaE>.li,.pers li,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.chip,.seg button,.navj a,.tag,.x,.mod,.li[aria-pressed=true]):focus-visible{outline-offset:-4px}
-/* zona de la hora en el iPhone. Los iOS nuevos no informan su altura, pero la pintan del color de lo que esté fijo arriba: por eso siempre hay una franja. Empieza 100 px más arriba porque, con el teclado abierto, no la pintan y el contenido se veía detrás de la hora */
-@media(display-mode:standalone){body::before{content:"";position:fixed;inset:-100px 0 auto;height:calc(100px + max(env(safe-area-inset-top),12px));background:var(--color-background-body);z-index:8;pointer-events:none}.seg.pin{top:calc(12px + env(safe-area-inset-top))}}
+/* zona de la hora en el iPhone. Desde iOS 26 la página no llega hasta ahí: el sistema la pinta del color de lo que esté fijo arriba.
+   Tiene que ser un elemento de verdad (no ::before), de todo el ancho y de más de 10 px. background-clip:text lo deja invisible, así no tapa nada.
+   En los iOS anteriores sí llega, y la tapa body::before */
+.franja{position:fixed;top:0;left:0;right:0;height:12px;z-index:8;pointer-events:none;background-color:var(--color-background-body);-webkit-background-clip:text;background-clip:text}
+@media(display-mode:standalone){body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--color-background-body);z-index:8;pointer-events:none}}
+/* aviso de versión nueva */
+#nuev{position:fixed;z-index:9;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--spacing-2);width:max-content;max-width:min(460px,calc(100% - 24px));padding:10px 10px 10px 16px;background:var(--color-background-inverted);color:var(--on-inverted);clip-path:var(--e2)}#nuev>span{flex:1;padding-block:6px;padding-inline-end:6px}#nuev .x{color:inherit}
